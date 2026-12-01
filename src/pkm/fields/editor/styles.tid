@@ -1,0 +1,198 @@
+title: $:/plugins/nikorion/pkm-fields/editor/styles
+tags: $:/tags/Stylesheet
+type: text/vnd.tiddlywiki
+
+\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline
+
+/* The editor's layout around the controls (editor/): rows, labels, delete buttons, red frames. */
+
+/*
+	The added controls form rows of their own, each placed relative to the core row
+	it neighbours: Project, Epistemology, Closed regime, Deviation and Disciplines share
+	the row right above the tags box (`list-before`), Technology and Equipment the row right after it
+	(`list-after`), Role, Maturity, Lifecycle, Needs and Status the one under the
+	type control. Placement is the `list-before`/`list-after`
+	of each section — the stylesheet only lays out what is inside a row, so nothing
+	here depends on the form's nesting and no core tiddler is overridden.
+
+	Rows being independent matters: when the tags box grows a line, the row below
+	moves down with it and nothing drifts sideways.
+*/
+
+.nk-extra-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+	margin: 4px 0;
+}
+
+.nk-extra-row > * {
+	min-width: 0;
+}
+
+/*
+	Each list field takes the full width of its row; the next control sits on the
+	line below. The input inside it carries the minimum room to type, and the box
+	wraps its own pills internally once it runs out of row.
+*/
+.nk-pre-tags-extras > .nk-list-field,
+.nk-post-tags-extras > .nk-list-field {
+	align-self: stretch;
+	max-width: 100%;
+}
+
+/* Role, Maturity, Status and Lifecycle: one select per line, stacked under the type control. */
+.nk-type-extras,
+.nk-pre-tags-extras,
+.nk-post-tags-extras {
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+/* The lines of the type row touch, like the rows of the core field table: no gap, more padding instead. */
+.nk-type-extras {
+	row-gap: 0;
+	margin-bottom: 0;
+}
+
+/* A little air between the last custom line and the first core field row (instead of the core table's 1em). */
+.nk-type-extras + .tc-edit-fields > table.tc-edit-fields {
+	margin-top: 10px;
+}
+
+/* Role, the plain first line, keeps some air above the first band. */
+.nk-type-extras > .nk-edit-field:first-child {
+	margin-bottom: 10px;
+}
+
+/* Role, Maturity and Status: a label, a select, a clear button. */
+
+.nk-edit-field {
+	display: flex;
+	align-items: center;
+}
+
+/*
+	Every line of the type row below its first one (Role) spans the whole row and alternates
+	its background like the field rows of the core editor below (odd / even colours, in
+	order of appearance). Role, the first line, stays plain like the Type control above.
+	Vertical padding is larger than the core's 4px; a red frame (3px, drawn inwards)
+	takes 3px of it so the content does not move when it appears, and the frame lands
+	on the edge of the band.
+*/
+.nk-type-extras > .nk-edit-field:nth-child(n+2) {
+	align-self: stretch;
+	box-sizing: border-box;
+	padding: 6px 4px;
+	background-color: <<colour tiddler-editor-fields-odd>>;
+}
+
+.nk-type-extras > .nk-edit-field:nth-child(n+3):nth-child(odd) {
+	background-color: <<colour tiddler-editor-fields-even>>;
+}
+
+.nk-type-extras > .nk-edit-field.nk-stale:nth-child(n+2) {
+	padding: 3px 1px;
+}
+
+.nk-edit-field > em {
+	flex: 0 0 auto;
+	margin-inline-end: 8px;
+}
+
+/* Labels read like the names of the core field rows below (plain text colour, not the muted one of `em.tc-edit`). */
+.tc-tiddler-edit-frame .nk-edit-field > em.tc-edit {
+	color: <<colour foreground>>;
+}
+
+.nk-edit-select {
+	width: auto;
+	max-width: 18em;
+}
+
+/*
+	While the blank first option is the selected one, the select reads as a
+	placeholder rather than as a value — and reads like the ones in the tools and
+	tags inputs, which the browser draws itself: the text colour of the control,
+	faded. `color-mix` reproduces that fade on the palette's own foreground, so the
+	two match in every palette; `muted-foreground` stays as the value a browser
+	without `color-mix` keeps. `:has()` is a progressive nicety: without it the hint
+	simply shows in the normal text colour.
+*/
+.nk-edit-select:has(option[value=""]:checked) {
+	color: <<colour muted-foreground>>;
+	color: color-mix(in srgb, <<colour foreground>> 54%, transparent);
+}
+
+.nk-edit-select option {
+	color: <<colour foreground>>;
+}
+
+/*
+	Group headings inside the dropdown: a name over the values it gathers, not
+	something to pick. Greyed and unemphasised so it reads as a divider rather than
+	as an entry; the rule above keeps the values themselves at full contrast.
+*/
+.nk-edit-select optgroup {
+	color: <<colour muted-foreground>>;
+	font-weight: normal;
+	font-style: italic;
+}
+
+.nk-delete-field {
+	flex: 0 0 auto;
+	padding: 0 2px;
+}
+
+/* After radios or checkboxes the clear button is set well apart from the last choice. */
+.nk-edit-field:has(.nk-radio-group) > .nk-delete-field,
+.nk-checkbox-field > .nk-delete-field {
+	margin-inline-start: 24px;
+}
+
+/* After a dropdown a smaller gap is enough. */
+.nk-edit-field:has(.nk-edit-select) > .nk-delete-field {
+	margin-inline-start: 6px;
+}
+
+.nk-single-control + .nk-delete-field,
+.nk-edit-date + .nk-delete-field {
+	margin-inline-start: 6px;
+}
+
+/* Due: the browser's own date input, as wide as a date. */
+.nk-edit-date {
+	width: auto;
+}
+
+/* A label with an explanation to give: shown as a tooltip, flagged by the cursor and by faded dots. */
+.nk-edit-field > em[title]:not([title=""]) {
+	cursor: help;
+	text-decoration: underline dotted color-mix(in srgb, currentColor 40%, transparent);
+}
+
+/*
+	A control shown only because its field still holds a value although the field does
+	not apply to the tiddler (its role changed since): framed in red to say the value
+	should go.
+*/
+.nk-edit-field.nk-stale {
+	border: 3px solid <<colour alert-highlight>>;
+	border-color: color-mix(in srgb, <<colour alert-highlight>> 45%, transparent);
+	padding: 0 4px;
+}
+
+/*
+	A vocabulary list field (Needs): a label, one checkbox per value, a clear button,
+	all on one line that wraps once the row runs out of width.
+*/
+.nk-checkbox-field {
+	flex-wrap: wrap;
+	gap: 4px 12px;
+}
+
+.nk-checkbox-field .nk-check {
+	white-space: nowrap;
+}
+

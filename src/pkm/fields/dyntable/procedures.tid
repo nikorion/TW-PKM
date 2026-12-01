@@ -1,0 +1,130 @@
+tags: $:/tags/nk-dyntable/Procedure
+title: $:/plugins/nikorion/pkm-fields/dyntable/procedures
+type: text/vnd.tiddlywiki
+
+<!--
+	Table cells for the fields of the pkm schema, when Dynamic Table is installed: this
+	plugin's templates plug into its extension points (tags `$:/tags/nk-dyntable/…`), so
+	Dynamic Table itself knows nothing of the schema. Inert without Dynamic Table:
+	nothing reads these tags then.
+
+	A body template (dyntable/body/*) is picked by the field's `kind`, read from the
+	schema through its `nk-dyntable-column-filter` — never by a list of field names, so a field
+	added to the schema gets its column with nothing to change here. View mode mirrors the
+	editor's look for that kind; edit mode draws the very control the editor places
+	(controls/), bare — a cell has no label nor delete button:
+
+	  kind         view                          edit (controls/)
+	  vocab        icon + label                  nk-vocab-select, "Select..." clearing the field
+	  vocab-list   icons + labels                nk-vocab-checkboxes
+	  list         pills, like tags              nk-list-input
+	  date         the date, past ones greyed    nk-date-input
+	  value        raw text, on one line         nk-value-input
+
+	A control writes the field of `currentTiddler`: each edit procedure sets it to
+	`currentRecord`, plus a `transclusion` unique to the record and column where the control
+	keeps state tiddlers, or every row of the column would share a single input.
+
+	Three filters complete them: dyntable/column-label gives a field's label from the
+	schema as its column header, dyntable/column-hint its description as the header's
+	tooltip, dyntable/row-tones gives a record's tones (`pkm-tones`:
+	`done` reads as success, `dropped` as danger, in the fields that apply to it) as the
+	row classes `nk-dyntable-row-<tone>`, which Dynamic Table styles.
+
+	What Dynamic Table hands a template (see its README, § Extending): `currentRecord`,
+	`currentColumn`, the `tempTableEdit`/`tempTableSort` state tiddlers, the `dyntable-lingo*`
+	strings and its cell classes.
+-->
+
+<!--
+	A cell whose field does not apply to its record yet holds a value is flagged as in the
+	editor (`pkm-is-stale`, `nk-stale-hint`): class `nk-pkm-stale`, the reason as its tooltip.
+	As in the editor, the values inside it then have no tooltip of their own, which would hide
+	the reason: `nk-pkm-fresh` is `fresh` only in a cell that is not flagged.
+-->
+\function nk-pkm-stale-class() [function[nk-flag-hint],<currentColumn>,<currentRecord>then[nk-pkm-stale]]
+\function nk-pkm-stale-hint() [function[nk-flag-hint],<currentColumn>,<currentRecord>]
+\function nk-pkm-fresh() [function[nk-flag-hint],<currentColumn>,<currentRecord>else[fresh]match[fresh]]
+
+<!-- vocab / vocab-list: icon + label of each stored value, the tooltip above; `join` between two values. -->
+\procedure nk-pkm-vocab-cell(join:", ")
+\whitespace trim
+<$list filter="[<currentRecord>get<currentColumn>enlist-input[]]" variable="slug" join=<<join>>>
+<%if [function[nk-pkm-fresh]] %>
+<span class="nk-pkm-value" title={{{ [function[pkm-vocab-tooltip],<currentColumn>,<slug>] }}}>
+<$transclude $variable="pkm-vocab-item" field=<<currentColumn>> value=<<slug>>/>
+</span>
+<%else%>
+<span class="nk-pkm-value"><$transclude $variable="pkm-vocab-item" field=<<currentColumn>> value=<<slug>>/></span>
+<%endif%>
+</$list>
+\end nk-pkm-vocab-cell
+
+<!-- vocab, edit mode: the dropdown; a vocabulary with no blank value gets a "Select..." option that clears the field. -->
+\procedure nk-pkm-select()
+<$let currentTiddler=<<currentRecord>>>
+<$transclude $variable="nk-vocab-select" field=<<currentColumn>> emptyText=<<dyntable-lingo-text "Tables/Select">>/>
+</$let>
+\end nk-pkm-select
+
+<!-- vocab-list, edit mode: one checkbox per value; no tooltip on a value in a flagged cell. -->
+\procedure nk-pkm-checkboxes()
+<$let currentTiddler=<<currentRecord>>>
+<$transclude $variable="nk-vocab-checkboxes" field=<<currentColumn>> stale={{{ [function[nk-pkm-fresh]then[no]else[yes]] }}}/>
+</$let>
+\end nk-pkm-checkboxes
+
+<!-- list: the values as pills, each field with its own fallback colour. -->
+\procedure nk-pkm-pills()
+<$list filter="[<currentRecord>get<currentColumn>enlist-input[]]" variable="value">
+<$transclude $variable="pkm-pill" field=<<currentColumn>> value=<<value>> tooltip={{{ [function[nk-pkm-fresh]then[yes]else[no]] }}}/>
+</$list>
+\end nk-pkm-pills
+
+<!-- list, edit mode: the picker, its input sized to its own placeholder. -->
+\procedure nk-pkm-list-edit()
+<$let currentTiddler=<<currentRecord>>
+	transclusion={{{ [[dyntable/]addsuffix<currentRecord>addsuffix[/]addsuffix<currentColumn>] }}}
+>
+<<nk-list-input field=<<currentColumn>> >>
+</$let>
+\end nk-pkm-list-edit
+
+<!-- value, edit mode: the input and its dropdown of the values already used. -->
+\procedure nk-pkm-value-edit()
+<$let currentTiddler=<<currentRecord>>
+	transclusion={{{ [[dyntable/]addsuffix<currentRecord>addsuffix[/]addsuffix<currentColumn>] }}}
+>
+<<nk-value-input field=<<currentColumn>> >>
+</$let>
+\end nk-pkm-value-edit
+
+<!-- the formatted date, the stored one as its tooltip — none in a flagged cell (see nk-pkm-fresh) -->
+\procedure nk-pkm-date-text()
+<%if [<actual>!match[]] %><span title=<<actual>>><$text text={{{ [<day>format:date<fmt>] }}}/></span><%else%><$text text={{{ [<day>format:date<fmt>] }}}/><%endif%>
+\end nk-pkm-date-text
+
+<!-- date: `YYYY-MM-DD` shown in the table's date format; a past date is greyed. -->
+\procedure nk-pkm-date-cell()
+<$let date-format=<<dyntable-lingo-text "Tables/Format/Date">>
+	fmt=`[UTC]$(date-format)$`
+	day={{{ [<currentRecord>get<currentColumn>split[-]join[]] }}}
+	today=<<now YYYY0MM0DD>>
+	actual={{{ [function[nk-pkm-fresh]] :then[<currentRecord>get<currentColumn>] :map[function[pkm-actual-value],<currentTiddler>] }}}
+>
+<%if [<day>regexp[^\d{8}$]compare:integer:lt<today>] %>
+<span class="nk-dyntable-overdue"><<nk-pkm-date-text>></span>
+<%elseif [<day>regexp[^\d{8}$]] %>
+<<nk-pkm-date-text>>
+<%else%>
+<$text text={{{ [<currentRecord>get<currentColumn>] }}}/>
+<%endif%>
+</$let>
+\end nk-pkm-date-cell
+
+<!-- date, edit mode: the browser's date input. -->
+\procedure nk-pkm-date-edit()
+<$let currentTiddler=<<currentRecord>>>
+<<nk-date-input field=<<currentColumn>> >>
+</$let>
+\end nk-pkm-date-edit
