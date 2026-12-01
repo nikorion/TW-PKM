@@ -2,12 +2,12 @@ caption: <<detect-language-lingo "Demo/Title/Move the Table Columns">>
 created: 20260929203502332
 creator: nikorion
 due: 2026-09-28
-modified: 20260929203507514
+modified: 20261201175921007
 modifier: nikorion
 priority: 0
 project: PKM
 role: task
-status: dropped
+status: done
 tags: [[PKM Demo]]
 title: Move the Table Columns
 type: text/vnd.tiddlywiki

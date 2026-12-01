@@ -1,0 +1,15 @@
+caption: <<detect-language-lingo "Demo/Title/Merge the Companion Plugins into PKM">>
+created: 20261201175921007
+creator: nikorion
+due: 2026-10-12
+modified: 20261201175921007
+modifier: nikorion
+priority: 1
+project: PKM
+role: task
+status: dropped
+tags: [[PKM Demo]]
+title: Merge the Companion Plugins into PKM
+type: text/vnd.tiddlywiki
+
+Fold Dynamic Table, Static Table and Tiny Bootstrap into the PKM plugin. Dropped: the companions stay standalone plugins that work without PKM. Its row in the Playground's table has a faint red background.
