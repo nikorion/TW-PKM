@@ -1,0 +1,117 @@
+title: $:/plugins/nikorion/pkm/language/en-GB/readme
+type: text/vnd.tiddlywiki
+
+!! Overview
+
+The fields of a //pkm// wiki — a personal knowledge management wiki: what each field means and the values its vocabulary allows, with their icons and their labels in the wiki's language, and the controls that edit them in the tiddler editor and, when [[Dynamic Table|https://github.com/nikorion/TW-Dynamic-Table]] is installed, in its columns.
+
+A field or a value is defined once, in the plugin's schema; the editor and the tables read it from there, through the same read API that is offered to your own wikitext.
+
+!! Fields
+
+{{$:/plugins/nikorion/pkm/reference/fields}}
+
+''Tags'', the core's own field, complete them: the subject itself — what the tiddler is about, one level below its disciplines (within sociology, say, social stratification or urban sociology).
+
+A new tiddler gets none of these fields. Where a //default// is given, that is what the field means as long as it stays empty — nothing is written to the tiddler.
+
+The //Fields// tab of this plugin lists the same fields followed by every value of each vocabulary, with what it means. Both are generated from the definitions, so they always give the wiki's current state.
+
+''Tasks'' are tiddlers whose role is `task` (or `tasklist`, `routine`): `status` says how far along they are, `priority` how urgent (`2` high, `1` normal, `0` low: sorting on it orders by urgency), `due` by when (`YYYY-MM-DD`). Some values have a //tone//, which the tables follow: a `done` task reads as done, a `dropped` one as set aside.
+
+```
+[role[task]!status[done]!status[dropped]sort[due]]
+```
+
+!! Epistemology
+
+Three fields place a piece of knowledge by its //validity criterion// — how one knows, not what about:
+
+* ''Epistemology'' — the criterion is ''open to criticism'', and respected (and, for the natural sciences, refutable): knowledge validated by a method a discipline opens to criticism. Its families run from the most necessary to the most singular — formal, natural, human and social sciences, hermeneutic knowledge — and the last two, applied sciences and philosophy, cut across the others: they work on the objects of every family, but a piece of knowledge is validated by one criterion only. One value; a tiddler that seems to need two mixes two pieces of knowledge, and should be split.
+* ''Closed regime'' — the criterion is ''closed'' (authority, tradition) or ''private'' (inner experience, efficacy observed but not theorised): irrefutable, and claimed as such. Traditional and experiential knowledge, religious and spiritual beliefs. One value, settled in a mixed case by what is invoked as proof.
+* ''Deviation'' — an open criterion ''claimed but bypassed'': irrefutable by construction, nothing can contradict it — Popper's demarcation problem. Each deviation imitates a family and bypasses its criterion: pseudoscience, pseudomedicine, conspiracy theories, esoteric overinterpretation, sophistry. Several can come together.
+
+The fields can combine: a study of astrology is //Human and social sciences// about a //Pseudoscience//. Hover over a value to see its guiding question and how it is validated.
+
+Two words this grid relies on:
+
+* ''Deduction'' starts from general premises (axioms, rules) and draws their necessary consequences, with no need to look at the world: if the premises are true and the rule of inference valid, the conclusion is necessarily true.
+* ''Interpretation'' starts from a singular object, ambiguous by nature (a text, a gesture, a work, a historical event), and builds its most coherent meaning, taking into account the context, the plausible intention, the usages of the time. No mechanical rule yields a single necessary answer: two competent interpreters can reach different readings of the same text, both defensible, because the object has no meaning fixed apart from the act of reading. The reasoning goes from the whole to the parts and back in a loop — the //hermeneutic circle// —, not along a linear chain of necessary consequences. //Hermeneutic knowledge// is this practice; //hermeneutics// alone, in its modern sense, is its philosophy — a reflection on interpretation as a human way of being.
+
+!! Slugs and labels
+
+A //slug// is the short, lowercase, unpunctuated identifier that stands for a value — `snippet`, `stub`. The word comes from the printing trade: a slug was a line of text cast in a single piece of metal, and newsrooms came to call the short working name written on a story in production its slug. Web publishing kept it for the identifier that stands for something in a URL, or here in a field.
+
+Only the slug is ever written to a field. Icons and labels are display-only, resolved at render time: a value shows the same way everywhere — its icon and its label in the wiki's language, `Snippet` in English, `Extrait` in French — and a wiki stays filterable in any language.
+
+Filters are therefore written against the slug: `[role[guide]]`, `[maturity[stable]]`. A blank value is never stored — list the stubs with `[!has[maturity]]`, not `[maturity[stub]]`. A list field holds several slugs: `[contains:needs[verify]]`, not `[needs[verify]]`.
+
+The vocabularies come with the plugin and cannot be changed from the wiki — there is no vocabulary editor, on purpose: a value added through the interface could not carry its translations. Adding, removing or reordering values means editing the plugin itself: its [[repository|https://github.com/nikorion/TW-PKM]] explains how.
+
+!! In the editor
+
+Each field gets a control in the tiddler editor, drawn from its definition:
+
+{{$:/plugins/nikorion/pkm/readme/controls}}
+
+The controls sit on rows of their own, each right next to the core row it neighbours: ''Project'', ''Epistemology'', ''Closed regime'', ''Deviation'' and ''Disciplines'' share the row right above the tags box, ''Technology'' and ''Equipment'' the row right after it, and ''Role'', ''Maturity'', ''Lifecycle'', ''Needs'', ''Status'', ''Priority'' and ''Due'' the one under the type control. A field the schema gains later gets a control too, with nothing else to change: a vocabulary field at the end of the type row, a free field at the end of the row under the tags. No core tiddler is overridden and no core row is touched.
+
+A row packs its blocks to the left at their natural width rather than spreading them out, so that a block's own parts stay together — the delete button sits next to the control it clears rather than at the far end of a stretched row. Too narrow to hold them all, a row wraps.
+
+A label gives the field's description as its tooltip. The list fields (Technology, Equipment, Disciplines) carry no visible label: their placeholder says what they are for, which spares the width.
+
+Each list field's picker is strictly independent of the others and of the wiki's tags: the Technology dropdown offers only the values already used in `technology`, never `equipment`'s or the tags', and so on. Pills are drawn like tag pills, per-value colour included, but fall back to a colour of their own field rather than the palette's tag colour, so pills from different fields stay told apart.
+
+A field only shows where the schema says it applies: ''Status'', for instance, only on tasks, task lists and routines, or on a tiddler with no role. A field that does not apply but still holds a value (say `needs` after the role changed to `task`) is shown all the same, framed in red, and its tooltip names the role and says to clear the field (//The tasks do not use this field — clear it//).
+
+Each control carries the same clear button the core puts on Type, always visible. An empty Role shows a greyed hint in place of a value. Maturity, Lifecycle and Status are radio buttons, each with a //blank value// (Stub, Active, None) that stands for the empty field: it is the one checked while the field is empty, and choosing it clears the field. Priority is radio buttons too, with none checked until a priority is chosen. Due is the browser's own date picker.
+
+The fields are hidden from the list of fields at the bottom of the editor, through the core's own `$:/config/EditTemplateFields/Visibility/` mechanism: editing them twice on one form would be one place too many. Setting the corresponding tiddler to `show` brings any of them back.
+
+!! In tables
+
+With [[Dynamic Table|https://github.com/nikorion/TW-Dynamic-Table]] installed, the same fields get table columns drawn the same way: the field's label as the header, each value with its icon and label, pills for the lists — and, in edit mode, the same controls as the editor (a dropdown for a vocabulary, a checkbox per value, the list picker, a date picker). A row whose values give it a tone reads accordingly: a task whose status is //Done// is written in pale green, a //Dropped// one in grey — but only where the field applies, so a stray status on a reference colours nothing. Without Dynamic Table, none of this loads.
+
+!! Using the fields in wikitext
+
+Helpers are exposed globally, for view templates, lists and tables of your own.
+
+`pkm-vocab-item` (icon + label of a value) is a //procedure//. A procedure called as `<<name arg>>` receives its arguments as literal text, so a field's value has to be passed through a transclusion rather than a macro call:
+
+```
+<$transclude $variable="pkm-vocab-item" field="role" value={{!!role}}/>
+```
+
+The //functions// give the pieces separately — `pkm-all-fields` (every field), `pkm-field-label`, `pkm-field-description`, `pkm-vocab-values`, `pkm-vocab-label`, `pkm-vocab-icon`, `pkm-vocab-hint`… Call them through the `function` operator, which binds their parameters:
+
+```
+<$let slug={{!!role}}>{{{ [function[pkm-vocab-label],[role],<slug>] }}}</$let>
+```
+
+A list field's values are drawn as pills, like tags, each field with its own fallback colour. A value whose tiddler has a `caption` shows that caption instead (the value itself as the tooltip) — a caption can be translated, the value stays the same in every language:
+
+```
+<$list filter="[enlist{!!technology}]" variable="value">
+<$transclude $variable="pkm-pill" field="technology" value=<<value>>/>
+</$list>
+```
+
+Whether a field applies to a tiddler, and the tones a tiddler takes from its values: `[function[pkm-applies-to],[status],<currentTiddler>]` (`yes` or nothing), `[function[pkm-tones],<currentTiddler>]` (`success`, `danger`…).
+
+Whether a field is //stale// on a tiddler — it holds a value although it does not apply (its role changed since) —: `[function[pkm-is-stale],[status],<currentTiddler>]` (the tiddler, or nothing). A value's tooltip — its hint, then the stored value when its label differs — is `[function[pkm-vocab-tooltip],[role],[guide]]`; `[function[pkm-actual-value],<value>]` gives the "actual value: …" line alone, for any value shown otherwise than as stored.
+
+!! Requirements
+
+TiddlyWiki >= 5.3.0. [[Dynamic Table|https://github.com/nikorion/TW-Dynamic-Table]] is optional: a plugin library installs it along with PKM, and without it the table columns simply do not load.
+
+---
+
+!! Credits
+
+Developed with assistance from Anthropic Claude for code, review, and documentation.
+
+---
+
+!! License
+
+MIT — see `LICENSE`.

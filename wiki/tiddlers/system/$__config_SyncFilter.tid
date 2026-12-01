@@ -1,8 +1,8 @@
 created: 20261010181909292
 creator: nikorion
-modified: 20261010181909292
+modified: 20261201172550895
 modifier: nikorion
 title: $:/config/SyncFilter
 type: text/vnd.tiddlywiki
 
-[is[tiddler]] -[[$:/core]] -[[$:/library/sjcl.js]] -[prefix[$:/boot/]] -[prefix[$:/HistoryList]] -[prefix[$:/StoryList]] -[[$:/language]] -[prefix[$:/nikorion/language/]] -[status[pending]plugin-type[import]] -[[$:/Import]] -[[$:/isEncrypted]] -[prefix[$:/status/]] -[prefix[$:/state/]] -[prefix[$:/temp/]] -[prefix[$:/plugins/nikorion/]] -[prefix[$:/config/nikorion/pkm-schema/]] -[[$:/tags/nikorion/pkm/Field]] -[prefix[$:/config/nikorion/pkm-fields/]] -[prefix[$:/config/EditTemplateFields/Visibility/]] -[prefix[$:/fonts/]] -[[$:/core/ui/PluginInfo/Default/contents]]
+[is[tiddler]] -[[$:/core]] -[[$:/library/sjcl.js]] -[prefix[$:/boot/]] -[prefix[$:/HistoryList]] -[prefix[$:/StoryList]] -[[$:/language]] -[prefix[$:/nikorion/language/]] -[status[pending]plugin-type[import]] -[[$:/Import]] -[[$:/isEncrypted]] -[prefix[$:/status/]] -[prefix[$:/state/]] -[prefix[$:/temp/]] -[prefix[$:/plugins/nikorion/]] -[prefix[$:/config/nikorion/pkm/]] -[[$:/tags/nikorion/pkm/Field]] -[prefix[$:/config/EditTemplateFields/Visibility/]] -[prefix[$:/fonts/]] -[[$:/core/ui/PluginInfo/Default/contents]]

@@ -1,4 +1,4 @@
-title: $:/plugins/nikorion/pkm-schema/fields/needs
+title: $:/plugins/nikorion/pkm/schema/fields/needs
 tags: $:/tags/nikorion/pkm/Field
 kind: vocab-list
 list: verify refactor split

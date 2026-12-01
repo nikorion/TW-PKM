@@ -1,0 +1,30 @@
+title: $:/plugins/nikorion/pkm/language/fr-FR/
+
+Fields/Prompt: $label$ :
+Fields/Delete/Hint: Vider le champ « $label$ »
+Fields/Dropdown/Hint: Choisir une valeur existante
+Fields/Dropdown/Empty: Aucune valeur utilisée pour l'instant
+Fields/Remove/Hint: Retirer cette valeur
+Fields/Stale/Prefix: Les
+Fields/Stale/Suffix: n'utilisent pas ce champ — videz-le
+
+Fields/role/Placeholder: fonction du tiddler
+Fields/project/Placeholder: projet d'appartenance
+Fields/project/Dropdown/Hint: Choisir un projet existant
+Fields/project/Dropdown/Empty: Aucun projet utilisé pour l'instant
+Fields/technology/Placeholder: techno mobilisée
+Fields/technology/Dropdown/Hint: Choisir une techno existante
+Fields/technology/Dropdown/Empty: Aucune techno utilisée pour l'instant
+Fields/technology/Remove/Hint: Retirer cette techno
+Fields/equipment/Placeholder: matériel mobilisé
+Fields/equipment/Dropdown/Hint: Choisir un matériel existant
+Fields/equipment/Dropdown/Empty: Aucun matériel utilisé pour l'instant
+Fields/equipment/Remove/Hint: Retirer ce matériel
+Fields/disciplines/Placeholder: discipline
+Fields/disciplines/Dropdown/Hint: Choisir une discipline existante
+Fields/disciplines/Dropdown/Empty: Aucune discipline utilisée pour l'instant
+Fields/disciplines/Remove/Hint: Retirer cette discipline
+Fields/role/Conflict/Hint: Des champs qui ne s'appliquent pas à ce rôle ont une valeur : $fields$ — videz-les ou changez de rôle
+Fields/role/Conflict/NoRole/Hint: Des champs qui demandent un rôle ont une valeur : $fields$ — donnez un rôle au tiddler ou videz-les
+Fields/status/Stale/Hint: Champ réservé aux tâches, listes de tâches et routines — videz-le
+Fields/status/Stale/NoRole/Hint: Champ réservé aux tâches, listes de tâches et routines — donnez un de ces rôles au tiddler ou videz le champ

@@ -1,4 +1,4 @@
-title: $:/plugins/nikorion/pkm-schema/fields/project
+title: $:/plugins/nikorion/pkm/schema/fields/project
 tags: $:/tags/nikorion/pkm/Field
 kind: value
 type: text/vnd.tiddlywiki

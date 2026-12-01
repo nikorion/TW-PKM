@@ -1,6 +1,6 @@
 tags: $:/tags/nk-dyntable/BodyTemplate
-nk-dyntable-column-filter: [[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<currentColumn>get[kind]match[value]]
-title: $:/plugins/nikorion/pkm-fields/dyntable/body/value
+nk-dyntable-column-filter: [[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<currentColumn>get[kind]match[value]]
+title: $:/plugins/nikorion/pkm/fields/dyntable/body/value
 type: text/vnd.tiddlywiki
 
 <!-- Any field of the pkm schema whose kind is `value` (project…): Dynamic Table's own view cell, the value kept on one line; in edit mode the editor's control (see dyntable/procedures). -->

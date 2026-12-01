@@ -1,4 +1,4 @@
-title: $:/plugins/nikorion/pkm-fields/controls/value
+title: $:/plugins/nikorion/pkm/fields/controls/value
 tags: $:/tags/Global
 
 <!--
@@ -52,7 +52,7 @@ tags: $:/tags/Global
 	tag="input" default="" class="tc-edit-texteditor tc-popup-handle nk-edit-input"
 	placeholder=<<placeholderText>>
 	focusPopup=<<fieldPopup>> tabindex={{$:/config/EditTabIndex}} cancelPopups="yes"
-	configTiddlerFilter="[[$:/plugins/nikorion/pkm-fields/controls/search-filters]]"
+	configTiddlerFilter="[[$:/plugins/nikorion/pkm/fields/controls/search-filters]]"
 	firstSearchFilterField="value-search-filter"
 	inputCancelActions=<<nk-cancel-single-actions>>
 />

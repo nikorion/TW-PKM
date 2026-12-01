@@ -1,4 +1,4 @@
-title: $:/plugins/nikorion/pkm-schema/fields/status
+title: $:/plugins/nikorion/pkm/schema/fields/status
 tags: $:/tags/nikorion/pkm/Field
 kind: vocab
 list: none considering todo doing paused done dropped

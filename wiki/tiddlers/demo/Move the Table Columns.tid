@@ -12,4 +12,4 @@ tags: [[PKM Demo]]
 title: Move the Table Columns
 type: text/vnd.tiddlywiki
 
-Take the columns of the schema's fields out of Dynamic Table and into PKM Fields. Done: its row in the Playground's table has a faint green background.
+Take the columns of the schema's fields out of Dynamic Table and into PKM. Done: its row in the Playground's table has a faint green background.

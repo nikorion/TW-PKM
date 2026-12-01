@@ -1,6 +1,6 @@
 tags: $:/tags/nk-dyntable/BodyTemplate
-nk-dyntable-column-filter: [[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<currentColumn>get[kind]match[date]]
-title: $:/plugins/nikorion/pkm-fields/dyntable/body/date
+nk-dyntable-column-filter: [[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<currentColumn>get[kind]match[date]]
+title: $:/plugins/nikorion/pkm/fields/dyntable/body/date
 type: text/vnd.tiddlywiki
 
 <!-- Any field of the pkm schema whose kind is `date` (due…): see dyntable/procedures. -->

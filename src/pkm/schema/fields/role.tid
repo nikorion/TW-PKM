@@ -1,4 +1,4 @@
-title: $:/plugins/nikorion/pkm-schema/fields/role
+title: $:/plugins/nikorion/pkm/schema/fields/role
 tags: $:/tags/nikorion/pkm/Field
 kind: vocab
 list: hub project tool concept ref source guide routine snippet template decision log task tasklist

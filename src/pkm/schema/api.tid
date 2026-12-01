@@ -1,14 +1,14 @@
-title: $:/plugins/nikorion/pkm-schema/api
+title: $:/plugins/nikorion/pkm/schema/api
 tags: $:/tags/Global
 type: text/vnd.tiddlywiki
 
 <!--
-	Read API of the pkm schema: the only way the other pkm plugins, and wikitext
-	written for a pkm wiki, should reach the field definitions, vocabularies, icons
+	Read API of the pkm schema: the only way the editor and tables of this plugin
+	(fields/), and wikitext written for a pkm wiki, should reach the field definitions, vocabularies, icons
 	and labels. Never read the definition tiddlers or the language strings directly:
 	their titles and fields may change, these names do not.
 
-	A field is defined by `$:/plugins/nikorion/pkm-schema/fields/<field>`, tagged
+	A field is defined by `$:/plugins/nikorion/pkm/schema/fields/<field>`, tagged
 	`$:/tags/nikorion/pkm/Field`. Its `kind` is one of:
 	  - `value`      one free value
 	  - `list`       a list of free values (titles), like the tags
@@ -29,16 +29,16 @@ type: text/vnd.tiddlywiki
 
 <!-- Every defined field, in canonical order (the `list` of the tag). -->
 \function pkm-all-fields()
-[[$:/tags/nikorion/pkm/Field]tagging[]removeprefix[$:/plugins/nikorion/pkm-schema/fields/]]
+[[$:/tags/nikorion/pkm/Field]tagging[]removeprefix[$:/plugins/nikorion/pkm/schema/fields/]]
 \end
 
 \function pkm-field-kind(field)
-[[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<field>get[kind]]
+[[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<field>get[kind]]
 \end
 
 \function pkm-field-label(field)
 [[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
-+[addprefix[$:/plugins/nikorion/pkm-schema/language/]] +[addsuffix[/Field/]]
++[addprefix[$:/plugins/nikorion/pkm/language/]] +[addsuffix[/Field/]]
 +[addsuffix<field>] +[addsuffix[/Label]]
 +[get[text]] +[limit[1]]
 :else[<field>]
@@ -47,7 +47,7 @@ type: text/vnd.tiddlywiki
 <!-- What the field says, one sentence. Empty when none is shipped. -->
 \function pkm-field-description(field)
 [[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
-+[addprefix[$:/plugins/nikorion/pkm-schema/language/]] +[addsuffix[/Field/]]
++[addprefix[$:/plugins/nikorion/pkm/language/]] +[addsuffix[/Field/]]
 +[addsuffix<field>] +[addsuffix[/Description]]
 +[get[text]] +[limit[1]]
 \end
@@ -55,7 +55,7 @@ type: text/vnd.tiddlywiki
 <!-- Which tiddlers the field applies to, in words. Empty when it applies to every tiddler. -->
 \function pkm-field-applies(field)
 [[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
-+[addprefix[$:/plugins/nikorion/pkm-schema/language/]] +[addsuffix[/Field/]]
++[addprefix[$:/plugins/nikorion/pkm/language/]] +[addsuffix[/Field/]]
 +[addsuffix<field>] +[addsuffix[/Applies]]
 +[get[text]] +[limit[1]]
 \end
@@ -73,7 +73,7 @@ type: text/vnd.tiddlywiki
 	than hide it.
 -->
 \function pkm-field-applies-filter(field)
-[[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<field>get[applies-filter]]
+[[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<field>get[applies-filter]]
 \end
 
 <!--
@@ -101,27 +101,27 @@ type: text/vnd.tiddlywiki
 	"actual value: <value>", in the wiki's language: what a tooltip says of a value shown
 	otherwise than as stored (a label, a caption, a formatted date).
 -->
-\function pkm-actual-value(value) [function[pkm-schema-lingo-text],[ActualValue]addsuffix[ ]addsuffix<value>]
+\function pkm-actual-value(value) [function[pkm-lingo-text],[ActualValue]addsuffix[ ]addsuffix<value>]
 
 <!-- Vocabulary fields (`vocab`, `vocab-list`) -->
 
 <!-- The allowed values, in display order. -->
 \function pkm-vocab-values(field)
-[[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<field>get[list]enlist-input[]]
+[[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<field>get[list]enlist-input[]]
 \end
 
 <!-- The value standing for the empty field, if any: shown while the field is empty, never stored. -->
 \function pkm-vocab-blank(field)
-[[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<field>get[blank-value]]
+[[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<field>get[blank-value]]
 \end
 
 <!-- Group slugs, in order; display only (see the `role` definition). -->
 \function pkm-vocab-groups(field)
-[[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<field>get[groups]enlist-input[]]
+[[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<field>get[groups]enlist-input[]]
 \end
 
 \function pkm-vocab-group-values(field,group)
-[[group-]addsuffix<group>] :map:flat[[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<field>get<currentTiddler>enlist-input[]]
+[[group-]addsuffix<group>] :map:flat[[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<field>get<currentTiddler>enlist-input[]]
 \end
 
 \function pkm-vocab-grouped-values(field)
@@ -135,7 +135,7 @@ type: text/vnd.tiddlywiki
 
 \function pkm-vocab-group-label(field,group)
 [[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
-+[addprefix[$:/plugins/nikorion/pkm-schema/language/]] +[addsuffix[/Vocab/]]
++[addprefix[$:/plugins/nikorion/pkm/language/]] +[addsuffix[/Vocab/]]
 +[addsuffix<field>] +[addsuffix[/Group/]] +[addsuffix<group>]
 +[get[text]] +[limit[1]]
 :else[<group>]
@@ -143,14 +143,14 @@ type: text/vnd.tiddlywiki
 
 \function pkm-vocab-group-hint(field,group)
 [[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
-+[addprefix[$:/plugins/nikorion/pkm-schema/language/]] +[addsuffix[/Vocab/]]
++[addprefix[$:/plugins/nikorion/pkm/language/]] +[addsuffix[/Vocab/]]
 +[addsuffix<field>] +[addsuffix[/Group/]] +[addsuffix<group>] +[addsuffix[/Hint]]
 +[get[text]] +[limit[1]]
 \end
 
 \function pkm-vocab-label(field,value)
 [[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
-+[addprefix[$:/plugins/nikorion/pkm-schema/language/]] +[addsuffix[/Vocab/]]
++[addprefix[$:/plugins/nikorion/pkm/language/]] +[addsuffix[/Vocab/]]
 +[addsuffix<field>] +[addsuffix[/]] +[addsuffix<value>]
 +[get[text]] +[limit[1]]
 :else[<value>]
@@ -159,7 +159,7 @@ type: text/vnd.tiddlywiki
 <!-- One-line description of a value, for a tooltip. Empty when none is shipped. -->
 \function pkm-vocab-hint(field,value)
 [[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
-+[addprefix[$:/plugins/nikorion/pkm-schema/language/]] +[addsuffix[/Vocab/]]
++[addprefix[$:/plugins/nikorion/pkm/language/]] +[addsuffix[/Vocab/]]
 +[addsuffix<field>] +[addsuffix[/]] +[addsuffix<value>] +[addsuffix[/Hint]]
 +[get[text]] +[limit[1]]
 \end
@@ -167,7 +167,7 @@ type: text/vnd.tiddlywiki
 <!-- Plural of a value, for sentences naming the tiddlers that hold it ("tasks"). -->
 \function pkm-vocab-plural(field,value)
 [[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
-+[addprefix[$:/plugins/nikorion/pkm-schema/language/]] +[addsuffix[/Vocab/]]
++[addprefix[$:/plugins/nikorion/pkm/language/]] +[addsuffix[/Vocab/]]
 +[addsuffix<field>] +[addsuffix[/]] +[addsuffix<value>] +[addsuffix[/Plural]]
 +[get[text]] +[limit[1]]
 :else[<value>]
@@ -175,7 +175,7 @@ type: text/vnd.tiddlywiki
 
 <!-- The icon of a value (an emoji). Empty when the value has none. -->
 \function pkm-vocab-icon(field,value)
-[[$:/plugins/nikorion/pkm-schema/icons/]addsuffix<field>addsuffix[/]addsuffix<value>get[text]]
+[[$:/plugins/nikorion/pkm/schema/icons/]addsuffix<field>addsuffix[/]addsuffix<value>get[text]]
 \end
 
 <!--
@@ -187,7 +187,7 @@ type: text/vnd.tiddlywiki
 
 <!-- The tone of a value. Empty when it has none. -->
 \function pkm-vocab-tone(field,value)
-[[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<field>fields[]prefix[tone-]] :filter[[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<field>get<currentTiddler>enlist-input[]match<value>] +[limit[1]removeprefix[tone-]]
+[[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<field>fields[]prefix[tone-]] :filter[[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<field>get<currentTiddler>enlist-input[]match<value>] +[limit[1]removeprefix[tone-]]
 \end
 
 <!--
@@ -205,7 +205,7 @@ type: text/vnd.tiddlywiki
 	title. Empty when the value has no icon.
 -->
 \function pkm-vocab-icon-tiddler(field,value)
-[[$:/plugins/nikorion/pkm-schema/icons/]addsuffix<field>addsuffix[/]addsuffix<value>] :filter[get[text]]
+[[$:/plugins/nikorion/pkm/schema/icons/]addsuffix<field>addsuffix[/]addsuffix<value>] :filter[get[text]]
 \end
 
 <!--
@@ -237,7 +237,7 @@ type: text/vnd.tiddlywiki
 	this copy, to keep in step with the core on a TiddlyWiki upgrade.
 
 	Where a tag falls back to the palette's `tag-background`, a value falls back to a
-	colour of its own field (`$:/config/nikorion/pkm-schema/<field>/Colour`; its
+	colour of its own field (`$:/config/nikorion/pkm/<field>/Colour`; its
 	optional `dark` field replaces the text under a palette whose `color-scheme` is
 	`dark`), so pills of different fields stay told apart. `+[trim[]]` is not optional:
 	the colour tiddler's text ends with a newline, which `contrastcolour` cannot parse.
@@ -257,7 +257,7 @@ type: text/vnd.tiddlywiki
 \procedure pkm-pill(field,value,tooltip:"yes")
 \whitespace trim
 <$let palette={{$:/palette}}
-	fallbackTiddler={{{ [[$:/config/nikorion/pkm-schema/]addsuffix<field>addsuffix[/Colour]] }}}
+	fallbackTiddler={{{ [[$:/config/nikorion/pkm/]addsuffix<field>addsuffix[/Colour]] }}}
 	fallbackColour={{{ [{$:/palette}get[color-scheme]match[dark]then<fallbackTiddler>get[dark]] :else[<fallbackTiddler>get[text]] +[trim[]] }}}
 >
 <$let colour={{{ [<value>] :cascade[all[shadows+tiddlers]tag[$:/tags/TiddlerColourFilter]!is[draft]get[text]] :and[!match[]] :else[<fallbackColour>] }}}

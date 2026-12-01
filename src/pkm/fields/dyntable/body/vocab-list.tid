@@ -1,6 +1,6 @@
 tags: $:/tags/nk-dyntable/BodyTemplate
-nk-dyntable-column-filter: [[$:/plugins/nikorion/pkm-schema/fields/]addsuffix<currentColumn>get[kind]match[vocab-list]]
-title: $:/plugins/nikorion/pkm-fields/dyntable/body/vocab-list
+nk-dyntable-column-filter: [[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<currentColumn>get[kind]match[vocab-list]]
+title: $:/plugins/nikorion/pkm/fields/dyntable/body/vocab-list
 type: text/vnd.tiddlywiki
 
 <!-- Any field of the pkm schema whose kind is `vocab-list` (needs…): see dyntable/procedures. -->

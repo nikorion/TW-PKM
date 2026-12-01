@@ -1,4 +1,4 @@
-title: $:/plugins/nikorion/pkm-fields/controls/common
+title: $:/plugins/nikorion/pkm/fields/controls/common
 tags: $:/tags/Global
 
 <!--
@@ -19,14 +19,14 @@ tags: $:/tags/Global
 -->
 \function nk-field-text-own(field,key)
 [[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
-+[addprefix[$:/plugins/nikorion/pkm-fields/language/]] +[addsuffix[/Fields/]]
++[addprefix[$:/plugins/nikorion/pkm/language/]] +[addsuffix[/Fields/]]
 +[addsuffix<field>] +[addsuffix[/]] +[addsuffix<key>]
 +[get[text]] +[limit[1]]
 \end
 
 \function nk-field-text-generic(key)
 [[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
-+[addprefix[$:/plugins/nikorion/pkm-fields/language/]] +[addsuffix[/Fields/]]
++[addprefix[$:/plugins/nikorion/pkm/language/]] +[addsuffix[/Fields/]]
 +[addsuffix<key>]
 +[get[text]] +[limit[1]]
 \end
@@ -55,7 +55,7 @@ tags: $:/tags/Global
 \procedure nk-sync-role-icon()
 <%if [<field>match[role]] %>
 <$let role={{{ [<currentTiddler>get[role]] }}} iconTiddler={{{ [function[pkm-vocab-icon-tiddler],[role],<role>] }}}>
-<%if [<currentTiddler>get[icon]!match[]!prefix[$:/plugins/nikorion/pkm-schema/icons/]] %>
+<%if [<currentTiddler>get[icon]!match[]!prefix[$:/plugins/nikorion/pkm/schema/icons/]] %>
 <%elseif [<iconTiddler>!match[]] %>
 <$action-setfield $field="icon" $value=<<iconTiddler>>/>
 <%else%>

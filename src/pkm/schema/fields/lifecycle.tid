@@ -1,4 +1,4 @@
-title: $:/plugins/nikorion/pkm-schema/fields/lifecycle
+title: $:/plugins/nikorion/pkm/schema/fields/lifecycle
 tags: $:/tags/nikorion/pkm/Field
 kind: vocab
 list: active obsolete archived

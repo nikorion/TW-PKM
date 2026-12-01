@@ -1,0 +1,6 @@
+title: $:/plugins/nikorion/pkm/settings
+tags: $:/tags/ControlPanel/SettingsTab
+caption: <<pkm-lingo Settings/Caption>>
+type: text/vnd.tiddlywiki
+
+<<pkm-lingo Settings/Placeholder>>

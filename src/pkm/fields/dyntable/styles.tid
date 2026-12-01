@@ -1,5 +1,5 @@
 tags: $:/tags/Stylesheet
-title: $:/plugins/nikorion/pkm-fields/dyntable/styles
+title: $:/plugins/nikorion/pkm/fields/dyntable/styles
 type: text/vnd.tiddlywiki
 
 \rules only filteredtranscludeinline transcludeinline macrodef macrocallinline

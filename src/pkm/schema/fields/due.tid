@@ -1,4 +1,4 @@
-title: $:/plugins/nikorion/pkm-schema/fields/due
+title: $:/plugins/nikorion/pkm/schema/fields/due
 tags: $:/tags/nikorion/pkm/Field
 kind: date
 applies-filter: [<currentTiddler>get[role]match[task]] [<currentTiddler>get[role]match[tasklist]] [<currentTiddler>get[role]match[routine]] [<currentTiddler>!has[role]]

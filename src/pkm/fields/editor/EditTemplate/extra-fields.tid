@@ -1,4 +1,4 @@
-title: $:/plugins/nikorion/pkm-fields/editor/EditTemplate/extra-fields
+title: $:/plugins/nikorion/pkm/fields/editor/EditTemplate/extra-fields
 tags: $:/tags/EditTemplate
 list-after: $:/core/ui/EditTemplate/tags
 type: text/vnd.tiddlywiki
@@ -8,7 +8,7 @@ type: text/vnd.tiddlywiki
 <!--
 	The row right under the tags box (`list-after` puts the section there, so the row
 	stays independent: the tags box above can grow all the lines it likes without moving
-	anything here sideways): the fields of `$:/config/nikorion/pkm-fields/row/post-tags`
+	anything here sideways): the fields of `$:/config/nikorion/pkm/row/post-tags`
 	— Technology and Equipment out of the box — then any free field of the schema that
 	no row names.
 -->

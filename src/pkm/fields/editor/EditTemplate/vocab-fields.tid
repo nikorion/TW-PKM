@@ -1,4 +1,4 @@
-title: $:/plugins/nikorion/pkm-fields/editor/EditTemplate/vocab-fields
+title: $:/plugins/nikorion/pkm/fields/editor/EditTemplate/vocab-fields
 tags: $:/tags/EditTemplate
 list-after: $:/core/ui/EditTemplate/type
 type: text/vnd.tiddlywiki
@@ -7,7 +7,7 @@ type: text/vnd.tiddlywiki
 
 <!--
 	The row right under the type control, one line per field: the fields of
-	`$:/config/nikorion/pkm-fields/row/type` — Role, Maturity, Lifecycle, Needs and
+	`$:/config/nikorion/pkm/row/type` — Role, Maturity, Lifecycle, Needs and
 	Status out of the box — then any vocabulary field of the schema that no row names.
 
 	Which tiddlers a field applies to is not decided here but by the schema

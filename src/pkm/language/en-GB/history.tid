@@ -1,0 +1,15 @@
+title: $:/plugins/nikorion/pkm/language/en-GB/history
+type: text/vnd.tiddlywiki
+
+* ''0.7.0'' (2026-12-01) -- PKM Schema and PKM Fields become one plugin, PKM (`$:/plugins/nikorion/pkm`): the schema, its read API and the controls that edit the fields, in a single install. Nothing changes in use, but titles move: `$:/plugins/nikorion/pkm-schema/…` becomes `$:/plugins/nikorion/pkm/schema/…`, `$:/plugins/nikorion/pkm-fields/…` becomes `$:/plugins/nikorion/pkm/fields/…`, and the settings `$:/config/nikorion/pkm-schema/…` and `$:/config/nikorion/pkm-fields/…` become `$:/config/nikorion/pkm/…`. One settings tab instead of two. Dynamic Table is declared as a dependent, so a plugin library installs it along with PKM. When upgrading: uninstall PKM Schema and PKM Fields, rename any settings tiddler you created, and point an `icon` field set to `$:/plugins/nikorion/pkm-schema/icons/…` to `$:/plugins/nikorion/pkm/schema/icons/…`.
+
+!! Before the merge
+
+''PKM Fields''
+
+* ''0.6.1'' (2026-09-30) -- A tiddler's `icon` now follows its role when the role is changed in a table too, not only in the editor. A free value's input (Project) is as wide as its placeholder, in the editor and in a table cell, where it no longer shrinks below 12rem. In a table, the dropdown's group headings give their hint as tooltip, as in the editor.
+* ''0.6.0'' (2026-09-28) -- Hello! Puts the fields of [[PKM Schema|https://github.com/nikorion/TW-PKM-Schema]] (required) in the tiddler editor, each control drawn from the field's definition (`kind`): dropdown, radio buttons, checkboxes, free value or list with suggestions, date picker — a field added to the schema gets its control with nothing to change here. Rows and radio controls are configurable (`$:/config/nikorion/pkm-fields/row/…`, `…/control/…`). A field shows where it applies; one that does not apply yet holds a value is framed in red, its reason as tooltip. Labels give the field's description as tooltip, values their hint and stored value. A tiddler's `icon` follows its role. With [[Dynamic Table|https://github.com/nikorion/TW-Dynamic-Table]] installed, the same fields get their table columns: cells edited with the editor's controls, header labels and tooltips, and row colour from the values' tones.
+
+''PKM Schema''
+
+* ''0.3.0'' (2026-09-28) -- Hello! The fields and controlled vocabularies of the pkm suite, in the one place every pkm plugin reads them from: one definition per field (`kind`, vocabulary, groups, blank value, tones, `applies-filter`) for `project`, `epistemology`, `regime`, `deviation`, `disciplines`, `technology`, `equipment`, `role`, `maturity`, `lifecycle`, `needs`, `status`, `priority` and `due`; icons, labels, hints, descriptions and translations (en-GB, fr-FR); a read API (`pkm-all-fields`, `pkm-field-*`, `pkm-vocab-*`, `pkm-applies-to`, `pkm-is-stale`, `pkm-tones`, `pkm-actual-value`, `pkm-pill`) and a generated //Fields// reference tab.

@@ -1,15 +1,15 @@
-title: $:/plugins/nikorion/pkm-fields/editor/fields
+title: $:/plugins/nikorion/pkm/fields/editor/fields
 tags: $:/tags/Global
 
 <!--
-	The fields of the pkm schema (PKM Schema plugin) in the tiddler editor. Nothing here
+	The fields of the pkm schema (schema/) in the tiddler editor. Nothing here
 	knows a field by name: `nk-field` reads the field's `kind` from the schema and places
 	the matching control of controls/ in the editor's dress — a label (the schema's, with
 	its description as tooltip), the control, a delete button, a red frame when the field
 	does not apply —
 
 	  kind         control
-	  vocab        a dropdown, or radio buttons (`$:/config/nikorion/pkm-fields/control/<field>: radio`)
+	  vocab        a dropdown, or radio buttons (`$:/config/nikorion/pkm/control/<field>: radio`)
 	  vocab-list   one checkbox per value
 	  value        an input completing on the values already used, with a dropdown of them
 	  list         pills plus an input, edited like the tags (no label: its placeholder says it)
@@ -18,13 +18,13 @@ tags: $:/tags/Global
 	The rows these fields sit in are the sections of editor/EditTemplate.
 -->
 
-<!-- Row layout: which fields a row shows, in order (`$:/config/nikorion/pkm-fields/row/<row>`). -->
+<!-- Row layout: which fields a row shows, in order (`$:/config/nikorion/pkm/row/<row>`). -->
 \function nk-row-fields(row)
-[[$:/config/nikorion/pkm-fields/row/]addsuffix<row>get[text]enlist-input[]] :intersection[function[pkm-all-fields]]
+[[$:/config/nikorion/pkm/row/]addsuffix<row>get[text]enlist-input[]] :intersection[function[pkm-all-fields]]
 \end
 
 \function nk-placed-fields()
-[[$:/config/nikorion/pkm-fields/row/pre-tags]get[text]enlist-input[]] [[$:/config/nikorion/pkm-fields/row/post-tags]get[text]enlist-input[]] [[$:/config/nikorion/pkm-fields/row/type]get[text]enlist-input[]]
+[[$:/config/nikorion/pkm/row/pre-tags]get[text]enlist-input[]] [[$:/config/nikorion/pkm/row/post-tags]get[text]enlist-input[]] [[$:/config/nikorion/pkm/row/type]get[text]enlist-input[]]
 \end
 
 <!--
@@ -75,7 +75,7 @@ tags: $:/tags/Global
 <%elseif [<kind>match[vocab]] [<kind>match[vocab-list]] [<kind>match[value]] [<kind>match[date]] %>
 <span class={{{ [[nk-edit-field]] [<kind>match[vocab-list]then[nk-checkbox-field]] [<kind>match[value]then[nk-edit-field-single]] [<stale>match[yes]then[nk-stale]] +[join[ ]] }}} title=<<staleHint>>>
 <<nk-field-label field=<<field>> stale=<<stale>> >>
-<%if [<kind>match[vocab]] :filter[[$:/config/nikorion/pkm-fields/control/]addsuffix<field>get[text]match[radio]] %>
+<%if [<kind>match[vocab]] :filter[[$:/config/nikorion/pkm/control/]addsuffix<field>get[text]match[radio]] %>
 <<nk-vocab-radios field=<<field>> stale=<<stale>> >>
 <%elseif [<kind>match[vocab]] %>
 <$transclude $variable="nk-vocab-select" field=<<field>> class="tc-edit-texteditor nk-edit-select" tabindex={{$:/config/EditTabIndex}}/>
