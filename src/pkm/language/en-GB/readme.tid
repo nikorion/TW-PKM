@@ -3,6 +3,8 @@ type: text/vnd.tiddlywiki
 
 !! Overview
 
+''Experimental — not ready for use.'' PKM is still being designed: its fields, their values and the titles of its tiddlers can change from one version to the next, with no automatic migration. Do not use it yet in a wiki you rely on: try it in a throwaway wiki.
+
 The fields of a //pkm// wiki — a personal knowledge management wiki: what each field means and the values its vocabulary allows, with their icons and their labels in the wiki's language, and the controls that edit them in the tiddler editor and, when [[Dynamic Table|https://github.com/nikorion/TW-Dynamic-Table]] is installed, in its columns.
 
 A field or a value is defined once, in the plugin's schema; the editor and the tables read it from there, through the same read API that is offered to your own wikitext.

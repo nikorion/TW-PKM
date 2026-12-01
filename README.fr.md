@@ -4,6 +4,9 @@
 
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 
+> [!WARNING]
+> **Expérimental — pas encore prêt à l'emploi.** PKM est encore en conception : ses champs, leurs valeurs et les titres de ses tiddlers peuvent changer d'une version à l'autre, sans migration automatique. Ne l'utilisez pas encore dans un wiki auquel vous tenez : essayez-le dans la [démo en ligne](https://nikorion.github.io/TW-PKM/) ou dans un wiki jetable.
+
 Sources du plugin [TiddlyWiki](https://tiddlywiki.com) `$:/plugins/nikorion/pkm`, pour un wiki de gestion des connaissances personnelles (PKM, *personal knowledge management*) : les champs que peut porter un tiddler, leurs vocabulaires contrôlés, icônes, libellés et traductions, une API de lecture, et les contrôles qui éditent ces champs dans l'éditeur de tiddler et dans les colonnes de [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table). Du wikitext et du CSS purs, sans JavaScript, sans aucun tiddler du core surchargé. Le dépôt contient aussi le wiki d'intégration, qui charge le plugin avec ses plugins compagnons sur quelques tiddlers de démonstration.
 
 Ce README s'adresse à qui veut modifier le plugin. Ce que signifient les champs pour un utilisateur du wiki, et comment s'en servir en wikitext, relève du readme du plugin lui-même (`src/pkm/language/<lang>/readme.tid`). La [démo en ligne](https://nikorion.github.io/TW-PKM/) est le wiki d'intégration, avec un Playground.
