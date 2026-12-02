@@ -5,12 +5,12 @@ modifier: nikorion
 title: About
 type: text/vnd.tiddlywiki
 
-<<detect-language-lingo "About/Intro">>
+<<dev-lingo "About/Intro">>
 
-<<detect-language-lingo "About/TermsHeading" mode="block">>
+<<dev-lingo "About/TermsHeading" mode="block">>
 
-<<detect-language-lingo "About/Garden">>
+<<dev-lingo "About/Garden">>
 
-<<detect-language-lingo "About/Pkm">>
+<<dev-lingo "About/Pkm">>
 
-<<detect-language-lingo "About/Rule">>
+<<dev-lingo "About/Rule">>

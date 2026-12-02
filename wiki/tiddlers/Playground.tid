@@ -5,18 +5,18 @@ modifier: nikorion
 title: Playground
 type: text/vnd.tiddlywiki
 
-<<detect-language-lingo "Playground/Intro">>
+<<dev-lingo "Playground/Intro">>
 
-<<detect-language-lingo "Playground/TableHeading" mode="block">>
+<<dev-lingo "Playground/TableHeading" mode="block">>
 
-<<detect-language-lingo "Playground/TableBody">>
+<<dev-lingo "Playground/TableBody">>
 
 <<dyntable filter:"[tag[PKM Demo]]" fields:"title nk-size role maturity lifecycle needs status priority due project epistemology regime deviation disciplines technology equipment" stateTiddler:"Playground/demo" footer:"sum" class="thead-dark table-tight table-rounded-3 table-sides table-center text-center">>
 
-<<detect-language-lingo "Playground/EditorHeading" mode="block">>
+<<dev-lingo "Playground/EditorHeading" mode="block">>
 
-<<detect-language-lingo "Playground/EditorBody">>
+<<dev-lingo "Playground/EditorBody">>
 
-<<detect-language-lingo "Playground/SchemaHeading" mode="block">>
+<<dev-lingo "Playground/SchemaHeading" mode="block">>
 
-<<detect-language-lingo "Playground/SchemaBody">>
+<<dev-lingo "Playground/SchemaBody">>

@@ -104,7 +104,7 @@ This part is in three layers. `controls/` draws and writes a field's value; `edi
 
 ## The integration wiki
 
-`wiki/` loads PKM with every companion plugin — standalone plugins meant for the same digital garden, which PKM does not require: [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table) (editable tables that know nothing of the schema, which PKM teaches through the table's extension points), TW-Table, TW-Math, TW-Chart, TW-Font-Manager, TW-Hover-Tilt, TW-Plugin-Info-Tree, TW-Scroll-Layout and TW-Tiny-Bootstrap. [tw-detect-language](https://github.com/nikorion/tw-detect-language) is dev tooling: it follows the browser's language (en-GB, fr-FR).
+`wiki/` loads PKM with every companion plugin — standalone plugins meant for the same digital garden, which PKM does not require: [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table) (editable tables that know nothing of the schema, which PKM teaches through the table's extension points), TW-Table, TW-Math, TW-Chart, TW-Font-Manager, TW-Hover-Tilt, TW-Plugin-Info-Tree, TW-Scroll-Layout and TW-Tiny-Bootstrap. [tw-detect-language](https://github.com/nikorion/tw-detect-language) is dev tooling: it follows the browser's language (en-GB, fr-FR); the Dev Lingo plugin of [tw-dev](https://github.com/nikorion/tw-dev) translates the wiki's own content.
 
 | Path | Role |
 |---|---|
@@ -112,7 +112,7 @@ This part is in three layers. `controls/` draws and writes a field's value; `edi
 | `wiki/tiddlers/About.tid` | opened first: what this wiki is (a digital garden grown out of a PKM practice) |
 | `wiki/tiddlers/Playground.tid` | the entry page: the demo tiddlers in a table, and what to try |
 | `wiki/tiddlers/demo/` | demo tiddlers (tag `PKM Demo`), one per kind of role |
-| `wiki/tiddlers/language/<lang>/*.multids` | the strings of About and the Playground, one file each, through Detect Language's `detect-language-lingo` |
+| `wiki/tiddlers/language/<lang>/*.multids` | the strings of About and the Playground, one file each, through `dev-lingo` (Dev Lingo plugin, in tw-dev) |
 | `wiki/tiddlers/system/` | dev config: `$:/config/SyncFilter` (keeps pushed plugin tiddlers out of the disk), file paths, layout and dyntable settings (the HMR client is loaded by `tw-dev` for the session, never stored here) |
 
 To add a companion plugin, add its `"nikorion/<name>"` to `wiki/tiddlywiki.info`. Nothing else: the dev server watches the sources of every plugin listed there, and `$:/config/SyncFilter` already excludes every `$:/plugins/nikorion/` tiddler.

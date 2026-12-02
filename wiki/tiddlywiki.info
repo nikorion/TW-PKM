@@ -15,7 +15,8 @@
     "nikorion/tiny-bootstrap",
     "tiddlywiki/highlight",
     "tiddlywiki/katex",
-    "nikorion/detect-language"
+    "nikorion/detect-language",
+    "nikorion/dev-lingo"
   ],
   "themes": [
     "tiddlywiki/vanilla"
