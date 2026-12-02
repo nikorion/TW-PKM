@@ -104,7 +104,7 @@ This part is in three layers. `controls/` draws and writes a field's value; `edi
 
 ## The integration wiki
 
-`wiki/` loads PKM with every companion plugin — standalone plugins meant for the same digital garden, which PKM does not require: [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table) (editable tables that know nothing of the schema, which PKM teaches through the table's extension points), TW-Table, TW-Math, TW-Chart, TW-Font-Manager, TW-Hover-Tilt, TW-Plugin-Info-Tree, TW-Scroll-Layout and TW-Tiny-Bootstrap. [tw-detect-language](https://github.com/nikorion/tw-detect-language) is dev tooling: it follows the browser's language (en-GB, fr-FR); the Dev Lingo plugin of [tw-dev](https://github.com/nikorion/tw-dev) translates the wiki's own content.
+`wiki/` loads PKM with every companion plugin — standalone plugins meant for the same digital garden, which PKM does not require: [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table) (editable tables that know nothing of the schema, which PKM teaches through the table's extension points), TW-Table, TW-Math, TW-Chart, TW-Font-Manager, TW-Hover-Tilt, TW-Plugin-Info-Tree, TW-Scroll-Layout and TW-Tiny-Bootstrap. [TW-Detect-Language](https://github.com/nikorion/TW-Detect-Language) opens it in the browser's language (en-GB, fr-FR); the Dev Lingo plugin of [tw-dev](https://github.com/nikorion/tw-dev) translates the wiki's own content.
 
 | Path | Role |
 |---|---|
