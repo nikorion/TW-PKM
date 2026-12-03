@@ -1,8 +1,6 @@
 {
   "description": "TW-PKM development and integration wiki",
   "plugins": [
-    "tiddlywiki/filesystem",
-    "tiddlywiki/tiddlyweb",
     "nikorion/pkm",
     "nikorion/dyntable",
     "nikorion/table",
