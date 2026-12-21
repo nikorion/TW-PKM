@@ -14,43 +14,46 @@
 @layer reset, base, mise-en-page, composants, code, utilitaires;
 
 /* ---------- Jetons de design ----------
-   Deux mesures sur --fond (#14151f) : WCAG 2 (ratio) et APCA (Lc, candidat pour WCAG 3).
-   Texte 11,6:1 / Lc 76 (doux, sans blanc pur, comme le chapô) ; titres Lc 97 ; chapô Lc 76 ;
-   liens, survol, code en ligne Lc 74 (suffisant pour 19 px en graisse 400) ;
-   atténué Lc 70 (sommaire, étiquettes) ; commentaires de code Lc 60. */
+   Seuils des thèmes de l'utilisateur (2026-12-19, guide documentation-numerique, mode sombre) :
+   7:1 pour tout texte, et en APCA (Lc, valeur absolue) sur chaque fond où la couleur se pose :
+   texte courant Lc 88 (au-dessus de la table d'APCA à 16 px en Noto Sans, graisse 400 ;
+   texte aligné sur le thème TiddlyWiki Flexoki-APCA le 2026-12-19) ; titres, liens, survol, code, accents Lc 75 ;
+   atténué Lc 60 (mesuré : 68) ; commentaires de code Lc 60 ; bordures Lc 15, bordure des
+   boutons 3:1 (WCAG 1.4.11). Teintes et chroma d'origine gardés, seule la clarté OKLCH monte. */
 :root {
   color-scheme: dark;
   --fond: #14151f;
   --fond-haut: #191a28;
   --surface: #1c1e2c;
   --surface-2: #242739;
-  --bordure: #30344a;
-  --bordure-douce: #262a3c;
+  --bordure: #555a72; /* Lc 15 sur fond, surface et surface-2 */
+  --bordure-douce: #52576b; /* Lc 15 sur fond et surface */
+  --bordure-controle: #6b7089; /* 3:1 sur fond, surface et surface-2 : contour des boutons (WCAG 1.4.11) */
 
-  --texte: #cacedc; /* même teinte que le chapô : moins d'éblouissement sur fond sombre */
+  --texte: #e1e5f3; /* Lc 88,5 au pire (surface), 12,5:1 ; sans blanc pur */
   --texte-fort: #eef0f8;
   --texte-attenue: #c0c4d3;
 
-  --violet: #bdaaff; /* >= 7:1 sur toutes les surfaces (surface-2 : 7,27), critère AAA 1.4.6 */
-  --cyan: #6fd3f2;
-  --rose: #ff9fcf;
+  --violet: #d5caff; /* titres, accents : Lc 75 et 7:1 sur toutes les surfaces et sur les encadrés */
+  --cyan: #7adefd;
+  --rose: #ffb8da;
   --ambre: #ffc778;
   --vert: #86e3b0;
-  --lien: #96d2ff;
-  --lien-survol: #ffb7cc; /* rose tiré vers le rouge */
+  --lien: #a2d7ff;
+  --lien-survol: #ffc0d2; /* rose tiré vers le rouge */
   --degrade: linear-gradient(100deg, var(--violet) 0%, var(--cyan) 52%, var(--rose) 100%);
 
   --code-fond: #10111a;
   --code-inline-fond: #252840;
-  --code-inline: #ffc48d;
+  --code-inline: #ffc794;
 
-  --police: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Inter", "Noto Sans", Roboto, Ubuntu, sans-serif;
+  --police: "Noto Sans", "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Source Sans 3", "DejaVu Sans", system-ui, -apple-system, Roboto, Ubuntu, sans-serif;
   /* Palatino for every heading (2026-12-09, same stack as the TiddlyWiki theme Flexoki-APCA): Palatino Linotype (Windows),
      Palatino (macOS), then free clones of it found on Linux: Domitian, TeX Gyre Pagella, P052, URW Palladio L. */
   --police-titre: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
   --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
-  --mesure: 31.9em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
+  --mesure: 32.9em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
   --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
   --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
   --rayon: 0.75rem;
@@ -85,8 +88,9 @@
     background: var(--fond);
     color: var(--texte);
     font-family: var(--police);
-    font-size: 1.1875rem; /* 19 px à toute largeur, mobile compris (décision 2026-10-21, comme GOV.UK) */
-    line-height: 1.72;
+    font-size: 1rem; /* 16 px à toute largeur, mobile compris, en Noto Sans comme les thèmes TiddlyWiki (2026-12-21 ; 17 px avant) */
+    font-size-adjust: 0.536; /* hauteur des minuscules de Noto Sans : une police de repli parait aussi grande */
+    line-height: 1.6875; /* 27 px, comme les thèmes */
     font-kerning: normal;
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
@@ -100,7 +104,7 @@
     outline-offset: 3px;
     border-radius: var(--rayon-petit);
   }
-  a { color: var(--lien); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.26em; text-decoration-color: rgb(150 210 255 / 0.3); }
+  a { color: var(--lien); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.26em; text-decoration-color: rgb(162 215 255 / 0.3); }
   a:hover { color: var(--lien-survol); text-decoration-color: currentColor; }
   @media (prefers-reduced-motion: no-preference) {
     /* Entrée rapide, sortie lente : le rose s'efface en douceur */
@@ -135,9 +139,10 @@
   .aurore span:nth-child(3) { inset: 2rem auto auto 45%; inline-size: 24rem; block-size: 12rem; background-color: rgb(255 159 207 / 0.07); }
   .entete h1 {
     font-family: var(--police-titre);
-    font-size: clamp(2.3rem, 1.5rem + 3.6vw, 3.9rem);
-    font-weight: 700;
-    line-height: 1.08;
+    font-size-adjust: none;
+    font-size: 2.35rem; /* 37,6 px, comme le titre d'un tiddler du thème TiddlyWiki */
+    font-weight: 400;
+    line-height: 1.2;
     letter-spacing: -0.012em;
     color: var(--texte-fort);
     text-wrap: balance;
@@ -151,7 +156,7 @@
       color: transparent;
     }
   }
-  .chapo { font-size: 1.18em; line-height: 1.62; color: #cacedc; max-inline-size: 40rem; text-wrap: pretty; }
+  .chapo { font-size: 1.18em; line-height: 1.62; color: var(--texte); max-inline-size: 40rem; text-wrap: pretty; }
   .chapo > * + * { margin-block-start: 0.8em; }
   .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1.5rem; }
   .badges img { block-size: 1.25rem; inline-size: auto; border-radius: 0.25rem; }
@@ -162,7 +167,7 @@
     align-items: center;
     min-block-size: 2.75rem;
     padding: 0.2rem 0.8rem;
-    border: 1px solid var(--bordure);
+    border: 1px solid var(--bordure-controle);
     border-radius: 999px;
     font: inherit;
     font-size: 0.85rem;
@@ -339,7 +344,7 @@
     gap: 0.5rem;
     padding: 0.5rem 0.9rem;
     min-block-size: 2.75rem;
-    border: 1px solid var(--bordure);
+    border: 1px solid var(--bordure-controle);
     border-radius: 999px;
     background: var(--surface);
     color: var(--texte-fort);
@@ -428,12 +433,12 @@
 }
 
 @layer composants {
-  /* Semi-light (350) : choix de l'utilisateur, plus fin sur fond sombre ; chapô et interface restent en 400 */
-  .prose { font-weight: 350; text-wrap: pretty; hanging-punctuation: first; }
+  /* Graisse 400 comme le thème TiddlyWiki (2026-12-19 ; 350 avant) */
+  .prose { font-weight: 400; text-wrap: pretty; hanging-punctuation: first; }
   .prose > * + * { margin-block-start: 1.15em; }
-  /* Espacement entre deux paragraphes >= 1,5 x l'interligne (1,72 -> 2,6em), WCAG AAA 1.4.8 : ne
+  /* Espacement entre deux paragraphes >= 1,5 x l'interligne (1,6875 -> 2,55em), WCAG AAA 1.4.8 : ne
      concerne que des paragraphes consécutifs (pas ceux voisins d'une liste, d'un tableau, etc.). */
-  .prose p + p { margin-block-start: 2.6em; }
+  .prose p + p { margin-block-start: 2.55em; }
   /* Paragraphe réduit à un texte en gras (« **Discord** » suivi d'une liste) : c'est un intertitre.
      Même espace qu'un titre de niveau 5 au-dessus, collé à son contenu en dessous — quel que soit
      l'élément qui le précède. */
@@ -444,15 +449,19 @@
   .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
     position: relative;
     font-family: var(--police-titre);
+    font-size-adjust: none;
     color: var(--texte-fort);
     line-height: 1.25;
     letter-spacing: -0.005em;
     text-wrap: balance;
     scroll-margin-block-start: var(--haut-fixe);
   }
+  /* Titres alignés niveau par niveau sur le thème TiddlyWiki Flexoki-APCA (2026-12-19) : h2 = h1
+     du thème, h3 = h2, h4 = h3 (serif, graisse 400), h5 et h6 = h4 et h5 (police du texte, 600). */
   .prose h2 {
-    font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
-    font-weight: 700;
+    font-size: 1.9em;
+    font-weight: 400;
+    line-height: 1.2;
     margin-block-start: 4.2rem;
   }
   .prose > h2:first-child { margin-block-start: 0; }
@@ -467,10 +476,10 @@
   }
   /* Couleurs des titres tirées de la palette du thème (celles du dégradé du h1) : h2 violet, h3 cyan */
   .prose h2 { color: var(--violet); }
-  .prose h3 { font-size: 1.28em; font-weight: 650; margin-block-start: 2.2rem; color: var(--cyan); }
-  /* h4 en police du texte (sans serif) : se distingue du h3 (serif, plus grand) au premier coup d'œil */
-  .prose h4 { font-family: var(--police); font-size: 1.02em; font-weight: 600; margin-block-start: 1.8rem; }
-  .prose :is(h5, h6) { font-size: 1em; font-weight: 650; margin-block-start: 1.6rem; color: var(--texte); }
+  .prose h3 { font-size: 1.5em; font-weight: 400; margin-block-start: 2.2rem; color: var(--cyan); }
+  .prose h4 { font-size: 1.22em; font-weight: 400; margin-block-start: 1.8rem; }
+  .prose :is(h5, h6) { font-family: var(--police); font-size-adjust: inherit; font-size: 1.02em; font-weight: 600; margin-block-start: 1.6rem; color: var(--texte); }
+  .prose h6 { font-size: 0.95em; }
   .prose :is(h2, h3, h4, h5, h6) + * { margin-block-start: 0.75em; }
 
   kbd {
@@ -506,7 +515,7 @@
   .ancre:hover { color: var(--cyan); }
   @media (hover: none) { .ancre { opacity: 0.95; } }
 
-  .prose strong { color: var(--texte-fort); font-weight: 400; }
+  .prose strong { color: var(--texte-fort); font-weight: 600; }
   .prose em { color: inherit; }
 
   .prose :is(ul, ol) { padding-inline-start: 1.4em; }
@@ -537,7 +546,7 @@
     border-inline-start: 3px solid var(--violet);
     background: var(--surface);
     border-radius: 0 var(--rayon) var(--rayon) 0;
-    color: #c9ccdb;
+    color: var(--texte);
   }
   .prose blockquote > * + * { margin-block-start: 0.7em; }
   .prose blockquote > p + p { margin-block-start: 1.5lh; }
@@ -557,7 +566,7 @@
   .alerte-tip { --teinte: var(--vert); }
   .alerte-important { --teinte: var(--violet); }
   .alerte-warning { --teinte: var(--ambre); }
-  .alerte-caution { --teinte: #ff9a9a; }
+  .alerte-caution { --teinte: #ffc3c2; }
 
   .prose hr { border: 0; block-size: 1px; background: linear-gradient(90deg, transparent, var(--bordure), transparent); margin-block: 2.5rem; }
 
@@ -686,6 +695,9 @@
   .gloss-bulle[data-cote="bas"] { transform-origin: top left; }
   .gloss-bulle[data-cote="haut"] { transform-origin: bottom left; }
   @media (prefers-reduced-motion: reduce) { .gloss-bulle { transition: none; } }
+  /* Cible d'au moins 24 px de haut (WCAG 2.5.8) : en tableau, les lignes en Noto Sans 16 px sont
+     espacées de 23 px ; le lien en bloc en ligne écarte la sienne, deux cibles ne se chevauchent pas. */
+  a[id^="glossaire-ref-"] { display: inline-block; min-block-size: 1.5rem; }
   :is(.glossaire, .prose dl) dt { margin-block-start: 1.1em; font-weight: 650; color: var(--texte-fort); }
   :is(.glossaire, .prose dl) dt:first-child { margin-block-start: 0; }
   :is(.glossaire, .prose dl) dd { margin-inline-start: 0; margin-block-start: 0.2em; }
@@ -714,7 +726,7 @@
     z-index: 32;
     padding: 0.5rem 0.9rem;
     min-block-size: 2.75rem;
-    border: 1px solid var(--bordure);
+    border: 1px solid var(--bordure-controle);
     border-radius: 999px;
     background: var(--surface);
     color: var(--texte-fort);
@@ -756,6 +768,22 @@
     box-decoration-break: clone;
   }
   a > code { color: inherit; }
+  /* Couleur hexadécimale citée en code : pastille de la couleur devant le code (convertir.mjs,
+     pastillerCouleurs ; une classe .pastille-<hex> par couleur). Double liseré, clair dedans et
+     sombre dehors, pour qu'une couleur proche du fond reste visible. La pastille ne quitte jamais
+     son code en fin de ligne. */
+  .couleur { white-space: nowrap; }
+  .pastille {
+    display: inline-block;
+    inline-size: 0.85em;
+    block-size: 0.85em;
+    margin-inline-end: 0.3em;
+    vertical-align: -0.08em;
+    border-radius: 0.2em;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 0 1px rgb(0 0 0 / 0.6);
+  }
+  /* Couleurs forcées : la pastille montre une donnée, sa couleur ne doit pas être remplacée. */
+  @media (forced-colors: active) { .pastille { forced-color-adjust: none; } }
 
   .code {
     border: 1px solid var(--bordure-douce);
@@ -797,7 +825,7 @@
   .ligne-vive { display: inline-block; min-inline-size: calc(100% + 2.3rem); margin-inline: -1.15rem; padding-inline: 1.15rem; background: rgb(111 211 242 / 0.12); box-shadow: inset 3px 0 0 var(--cyan); }
   .copier {
     padding: 0.2rem 0.75rem;
-    border: 1px solid var(--bordure);
+    border: 1px solid var(--bordure-controle);
     border-radius: 999px;
     background: transparent;
     color: var(--texte-attenue);
@@ -849,16 +877,16 @@
   .code pre code { font-family: inherit; font-size: inherit; }
   .code pre:focus-visible { outline-offset: -2px; border-radius: 0; }
 
-  /* Coloration highlight.js : chaque teinte >= 7:1 sur --code-fond, commentaires >= 5,5:1 */
+  /* Coloration highlight.js sur --code-fond : chaque teinte >= 7:1 et Lc 75, commentaires >= 7:1 et Lc 60 */
   .hljs-comment, .hljs-quote { color: #aeb2c4; font-style: italic; }
-  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #c3b1ff; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #d1c4ff; }
   .hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-tag { color: #9fe3b4; }
   .hljs-number, .hljs-symbol, .hljs-bullet, .hljs-link { color: #ffc98a; }
-  .hljs-title, .hljs-title.function_, .hljs-section { color: #8fc2ff; }
-  .hljs-built_in, .hljs-type, .hljs-title.class_, .hljs-meta { color: #79d8f2; }
-  .hljs-attr, .hljs-attribute, .hljs-name, .hljs-selector-class, .hljs-selector-id { color: #ffabd6; }
+  .hljs-title, .hljs-title.function_, .hljs-section { color: #a9d0ff; }
+  .hljs-built_in, .hljs-type, .hljs-title.class_, .hljs-meta { color: #7ad9f3; }
+  .hljs-attr, .hljs-attribute, .hljs-name, .hljs-selector-class, .hljs-selector-id { color: #ffb7db; }
   .hljs-variable, .hljs-template-variable, .hljs-params, .hljs-property { color: #f5c595; }
-  .hljs-deletion { color: #ffa3a3; }
+  .hljs-deletion { color: #ffbbba; }
   /* Shell (posés par colorerCommandes, pas par highlight.js) : programme appelé, et options -x / --xxx. */
   .hljs-commande { color: #a8d0ff; font-weight: 600; } /* Lc 75 sur --code-fond */
   .hljs-option { color: #e6cb94; } /* Lc 76 */
@@ -970,14 +998,14 @@
 </tr>
 <tr>
 <td data-cell="4-0"><code>api.tid</code></td>
-<td data-cell="4-1">the read API: <code>pkm-all-fields</code>, <code>pkm-field-</code>… <sup><a href="#note-2" id="note-2-ref" class="note-marque" aria-label="See note 2">2</a></sup></td>
+<td data-cell="4-1">the read API: <code></code>… <sup><a href="#note-2" id="note-2-ref" class="note-marque" aria-label="See note 2">2</a></sup></td>
 </tr>
 </tbody>
 </table>
 </div>
 <ol class="notes-tableau">
 <li id="note-1"><a href="#note-1-ref" class="note-marque" aria-label="Back to the table, note 1">1</a> <em><code>$:/tags/nikorion/pkm/Field</code>: <code>kind</code>, and for a vocabulary <code>list</code>, <code>groups</code>/<code>group-&lt;slug&gt;</code>, <code>blank-value</code>, <code>tone-&lt;tone&gt;</code>; <code>applies-filter</code> when the field does not apply to every tiddler</em></li>
-<li id="note-2"><a href="#note-2-ref" class="note-marque" aria-label="Back to the table, note 2">2</a> <em><code>*</code>, <code>pkm-applies-to</code>, <code>pkm-is-stale</code>, <code>pkm-actual-value</code>, <code>pkm-vocab-*</code> (<code>pkm-vocab-tooltip</code> included), <code>pkm-tones</code> functions, <code>pkm-vocab-item</code> and <code>pkm-pill</code> procedures</em></li>
+<li id="note-2"><a href="#note-2-ref" class="note-marque" aria-label="Back to the table, note 2">2</a> <em><code>pkm-all-fields</code>, <code>pkm-field-*</code>, <code>pkm-applies-to</code>, <code>pkm-is-stale</code>, <code>pkm-actual-value</code>, <code>pkm-vocab-*</code> (<code>pkm-vocab-tooltip</code> included), <code>pkm-tones</code> functions, <code>pkm-vocab-item</code> and <code>pkm-pill</code> procedures</em></li>
 </ol>
 <p class="intertitre"><strong>The editor and the tables (<code>fields/</code>)</strong></p>
 <p>This part is in three layers. <code>controls/</code> draws and writes a field's value; <code>editor/</code> and <code>dyntable/</code> place those controls, each in its own dress. <code>editor/</code> and <code>dyntable/</code> call <code>controls/</code>, never each other, and <code>controls/</code> calls neither — only the schema API.</p>
@@ -993,7 +1021,7 @@
 <tbody>
 <tr>
 <td data-cell="0-0"><code>controls/&lt;kind&gt;.tid</code></td>
-<td data-cell="0-1">one bare control per kind — <code>nk-vocab-</code>… <sup><a href="#note-3" id="note-3-ref" class="note-marque" aria-label="See note 1">1</a></sup></td>
+<td data-cell="0-1">one bare control per kind — <code>nk-</code>… <sup><a href="#note-3" id="note-3-ref" class="note-marque" aria-label="See note 1">1</a></sup></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>controls/common.tid</code></td>
@@ -1041,7 +1069,7 @@
 </tr>
 <tr>
 <td data-cell="12-0"><code>dyntable/procedures.tid</code></td>
-<td data-cell="12-1">what those templates call (<code>nk-pkm-*</code>: the value in view mode, the bare control in edit mode), imported into every table (<code>$:/tags/nk-dyntable/Procedure</code>)</td>
+<td data-cell="12-1">what those templates call (<code></code>… <sup><a href="#note-5" id="note-5-ref" class="note-marque" aria-label="See note 3">3</a></sup></td>
 </tr>
 <tr>
 <td data-cell="13-0"><code>dyntable/column-label.tid</code>, <code>dyntable/row-tones.tid</code></td>
@@ -1055,8 +1083,9 @@
 </table>
 </div>
 <ol class="notes-tableau">
-<li id="note-3"><a href="#note-3-ref" class="note-marque" aria-label="Back to the table, note 1">1</a> <em><code>select</code> / <code>nk-vocab-radios</code> (<code>vocab</code>), <code>nk-vocab-checkboxes</code> (<code>vocab-list</code>), <code>nk-value-input</code> (<code>value</code>), <code>nk-list-input</code> (<code>list</code>), <code>nk-date-input</code> (<code>date</code>) — writing the field of <code>currentTiddler</code>; no label, no delete button</em></li>
+<li id="note-3"><a href="#note-3-ref" class="note-marque" aria-label="Back to the table, note 1">1</a> <em><code>vocab-select</code> / <code>nk-vocab-radios</code> (<code>vocab</code>), <code>nk-vocab-checkboxes</code> (<code>vocab-list</code>), <code>nk-value-input</code> (<code>value</code>), <code>nk-list-input</code> (<code>list</code>), <code>nk-date-input</code> (<code>date</code>) — writing the field of <code>currentTiddler</code>; no label, no delete button</em></li>
 <li id="note-4"><a href="#note-4-ref" class="note-marque" aria-label="Back to the table, note 2">2</a> <em>the plugin's strings (<code>nk-field-text</code>, <code>nk-placeholder</code>), the actions run when a field changes (clear an empty value, <code>icon</code> following the role), why a field is flagged (<code>nk-stale-hint</code>)</em></li>
+<li id="note-5"><a href="#note-5-ref" class="note-marque" aria-label="Back to the table, note 3">3</a> <em><code>nk-pkm-*</code>: the value in view mode, the bare control in edit mode), imported into every table (<code>$:/tags/nk-dyntable/Procedure</code>)</em></li>
 </ol>
 <p class="intertitre"><strong>Shared files (root of <code>src/pkm/</code>)</strong></p>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="en-tableau-titre-3">
@@ -1095,7 +1124,7 @@
 </tr>
 <tr>
 <td data-cell="6-0"><code>language/lingo.tid</code></td>
-<td data-cell="6-1"><code>pkm-lingo</code> (renders wikitext) and <code>pkm-lingo-text</code> (raw string, for attributes): the plugin's own strings in the wiki's language, falling back to en-GB</td>
+<td data-cell="6-1"><code></code>… <sup><a href="#note-6" id="note-6-ref" class="note-marque" aria-label="See note 1">1</a></sup></td>
 </tr>
 <tr>
 <td data-cell="7-0"><code>language/&lt;lang&gt;/fields.multids</code></td>
@@ -1103,7 +1132,7 @@
 </tr>
 <tr>
 <td data-cell="8-0"><code>language/&lt;lang&gt;/vocab.multids</code></td>
-<td data-cell="8-1"><code>Vocab/&lt;field&gt;/&lt;value&gt;</code>… <sup><a href="#note-5" id="note-5-ref" class="note-marque" aria-label="See note *">*</a></sup></td>
+<td data-cell="8-1"><code></code>… <sup><a href="#note-7" id="note-7-ref" class="note-marque" aria-label="See note 2">2</a></sup></td>
 </tr>
 <tr>
 <td data-cell="9-0"><code>language/&lt;lang&gt;/editor.multids</code></td>
@@ -1117,7 +1146,8 @@
 </table>
 </div>
 <ol class="notes-tableau">
-<li id="note-5"><a href="#note-5-ref" class="note-marque" aria-label="Back to the table, note *">*</a> <em>labels, optional <code>…/Hint</code>, role <code>…/Plural</code>, group names <code>Vocab/&lt;field&gt;/Group/&lt;slug&gt;</code> (+ <code>…/Hint</code>)</em></li>
+<li id="note-6"><a href="#note-6-ref" class="note-marque" aria-label="Back to the table, note 1">1</a> <em><code>pkm-lingo</code> (renders wikitext) and <code>pkm-lingo-text</code> (raw string, for attributes): the plugin's own strings in the wiki's language, falling back to en-GB</em></li>
+<li id="note-7"><a href="#note-7-ref" class="note-marque" aria-label="Back to the table, note 2">2</a> <em><code>Vocab/&lt;field&gt;/&lt;value&gt;</code> labels, optional <code>…/Hint</code>, role <code>…/Plural</code>, group names <code>Vocab/&lt;field&gt;/Group/&lt;slug&gt;</code> (+ <code>…/Hint</code>)</em></li>
 </ol>
 <h2 id="en-how-it-works">How it works<a class="ancre" href="#en-how-it-works"><span class="visuellement-cache">Link to section « How it works »</span><span aria-hidden="true">#</span></a></h2>
 <p class="intertitre"><strong>The schema</strong></p>
@@ -1177,13 +1207,13 @@
 </tr>
 <tr>
 <td data-cell="5-0"><code>wiki/tiddlers/system/</code></td>
-<td data-cell="5-1">dev config: <code></code>… <sup><a href="#note-6" id="note-6-ref" class="note-marque" aria-label="See note *">*</a></sup></td>
+<td data-cell="5-1">dev config: <code></code>… <sup><a href="#note-8" id="note-8-ref" class="note-marque" aria-label="See note *">*</a></sup></td>
 </tr>
 </tbody>
 </table>
 </div>
 <ol class="notes-tableau">
-<li id="note-6"><a href="#note-6-ref" class="note-marque" aria-label="Back to the table, note *">*</a> <em><code>$:/config/SyncFilter</code> (keeps pushed plugin tiddlers out of the disk), file paths, layout and dyntable settings (the HMR client is loaded by <code>tw-dev</code> for the session, never stored here)</em></li>
+<li id="note-8"><a href="#note-8-ref" class="note-marque" aria-label="Back to the table, note *">*</a> <em><code>$:/config/SyncFilter</code> (keeps pushed plugin tiddlers out of the disk), file paths, layout and dyntable settings (the HMR client is loaded by <code>tw-dev</code> for the session, never stored here)</em></li>
 </ol>
 <p>To add a companion plugin, add its <code>"nikorion/&lt;name&gt;"</code> to <code>wiki/tiddlywiki.info</code>. Nothing else: the dev server watches the sources of every plugin listed there, and <code>$:/config/SyncFilter</code> already excludes every <code>$:/plugins/nikorion/</code> tiddler.</p>
 <h2 id="en-on-a-tiddlywiki-upgrade">On a TiddlyWiki upgrade<a class="ancre" href="#en-on-a-tiddlywiki-upgrade"><span class="visuellement-cache">Link to section « On a TiddlyWiki upgrade »</span><span aria-hidden="true">#</span></a></h2>
@@ -1259,7 +1289,7 @@
 <tbody>
 <tr>
 <td data-cell="0-0"><code>fields/&lt;field&gt;.tid</code></td>
-<td data-cell="0-1">une définition par champ, taguée <code></code>… <sup><a href="#note-7" id="note-7-ref" class="note-marque" aria-label="Voir la note 1">1</a></sup></td>
+<td data-cell="0-1">une définition par champ, taguée <code></code>… <sup><a href="#note-9" id="note-9-ref" class="note-marque" aria-label="Voir la note 1">1</a></sup></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>tags/Field.tid</code></td>
@@ -1275,14 +1305,14 @@
 </tr>
 <tr>
 <td data-cell="4-0"><code>api.tid</code></td>
-<td data-cell="4-1">l'API de lecture : fonctions <code>pkm-all-fields</code>, <code></code>… <sup><a href="#note-8" id="note-8-ref" class="note-marque" aria-label="Voir la note 2">2</a></sup></td>
+<td data-cell="4-1">l'API de lecture : fonctions <code></code>… <sup><a href="#note-10" id="note-10-ref" class="note-marque" aria-label="Voir la note 2">2</a></sup></td>
 </tr>
 </tbody>
 </table>
 </div>
 <ol class="notes-tableau">
-<li id="note-7"><a href="#note-7-ref" class="note-marque" aria-label="Retour au tableau, note 1">1</a> <em><code>$:/tags/nikorion/pkm/Field</code> : <code>kind</code>, et pour un vocabulaire <code>list</code>, <code>groups</code>/<code>group-&lt;slug&gt;</code>, <code>blank-value</code>, <code>tone-&lt;tone&gt;</code> ; <code>applies-filter</code> quand le champ ne s'applique pas à tous les tiddlers</em></li>
-<li id="note-8"><a href="#note-8-ref" class="note-marque" aria-label="Retour au tableau, note 2">2</a> <em><code>pkm-field-*</code>, <code>pkm-applies-to</code>, <code>pkm-is-stale</code>, <code>pkm-actual-value</code>, <code>pkm-vocab-*</code> (<code>pkm-vocab-tooltip</code> comprise), <code>pkm-tones</code>, procédures <code>pkm-vocab-item</code> et <code>pkm-pill</code></em></li>
+<li id="note-9"><a href="#note-9-ref" class="note-marque" aria-label="Retour au tableau, note 1">1</a> <em><code>$:/tags/nikorion/pkm/Field</code> : <code>kind</code>, et pour un vocabulaire <code>list</code>, <code>groups</code>/<code>group-&lt;slug&gt;</code>, <code>blank-value</code>, <code>tone-&lt;tone&gt;</code> ; <code>applies-filter</code> quand le champ ne s'applique pas à tous les tiddlers</em></li>
+<li id="note-10"><a href="#note-10-ref" class="note-marque" aria-label="Retour au tableau, note 2">2</a> <em><code>pkm-all-fields</code>, <code>pkm-field-*</code>, <code>pkm-applies-to</code>, <code>pkm-is-stale</code>, <code>pkm-actual-value</code>, <code>pkm-vocab-*</code> (<code>pkm-vocab-tooltip</code> comprise), <code>pkm-tones</code>, procédures <code>pkm-vocab-item</code> et <code>pkm-pill</code></em></li>
 </ol>
 <p class="intertitre"><strong>L'éditeur et les tableaux (<code>fields/</code>)</strong></p>
 <p>Cette partie est en trois couches. <code>controls/</code> dessine et écrit la valeur d'un champ ; <code>editor/</code> et <code>dyntable/</code> placent ces contrôles, chacun dans son propre habillage. <code>editor/</code> et <code>dyntable/</code> appellent <code>controls/</code>, jamais l'un l'autre, et <code>controls/</code> n'appelle ni l'un ni l'autre — seulement l'API du schéma.</p>
@@ -1298,11 +1328,11 @@
 <tbody>
 <tr>
 <td data-cell="0-0"><code>controls/&lt;kind&gt;.tid</code></td>
-<td data-cell="0-1">un contrôle nu par kind — <code>nk-vocab-</code>… <sup><a href="#note-9" id="note-9-ref" class="note-marque" aria-label="Voir la note 1">1</a></sup></td>
+<td data-cell="0-1">un contrôle nu par kind — <code>nk-vocab-</code>… <sup><a href="#note-11" id="note-11-ref" class="note-marque" aria-label="Voir la note 1">1</a></sup></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>controls/common.tid</code></td>
-<td data-cell="1-1">ce que partagent les contrôles :… <sup><a href="#note-10" id="note-10-ref" class="note-marque" aria-label="Voir la note 2">2</a></sup></td>
+<td data-cell="1-1">ce que partagent les contrôles :… <sup><a href="#note-12" id="note-12-ref" class="note-marque" aria-label="Voir la note 2">2</a></sup></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>controls/search-filters.tid</code></td>
@@ -1314,7 +1344,7 @@
 </tr>
 <tr>
 <td data-cell="4-0"><code>editor/fields.tid</code></td>
-<td data-cell="4-1"><code>nk-field</code> : place le contrôle d'un… <sup><a href="#note-11" id="note-11-ref" class="note-marque" aria-label="Voir la note 3">3</a></sup></td>
+<td data-cell="4-1"><code></code>… <sup><a href="#note-13" id="note-13-ref" class="note-marque" aria-label="Voir la note 3">3</a></sup></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>editor/EditTemplate/discipline-fields.tid</code></td>
@@ -1346,7 +1376,7 @@
 </tr>
 <tr>
 <td data-cell="12-0"><code>dyntable/procedures.tid</code></td>
-<td data-cell="12-1">ce qu'appellent ces modèles (<code>nk-pkm-*</code> : la valeur en lecture, le contrôle nu en édition), importé dans chaque tableau (<code>$:/tags/nk-dyntable/Procedure</code>)</td>
+<td data-cell="12-1">ce qu'appellent ces modèles (<code></code>… <sup><a href="#note-14" id="note-14-ref" class="note-marque" aria-label="Voir la note 4">4</a></sup></td>
 </tr>
 <tr>
 <td data-cell="13-0"><code>dyntable/column-label.tid</code>, <code>dyntable/row-tones.tid</code></td>
@@ -1360,9 +1390,10 @@
 </table>
 </div>
 <ol class="notes-tableau">
-<li id="note-9"><a href="#note-9-ref" class="note-marque" aria-label="Retour au tableau, note 1">1</a> <em><code>select</code> / <code>nk-vocab-radios</code> (<code>vocab</code>), <code>nk-vocab-checkboxes</code> (<code>vocab-list</code>), <code>nk-value-input</code> (<code>value</code>), <code>nk-list-input</code> (<code>list</code>), <code>nk-date-input</code> (<code>date</code>) — qui écrit le champ de <code>currentTiddler</code> ; sans libellé ni bouton de suppression</em></li>
-<li id="note-10"><a href="#note-10-ref" class="note-marque" aria-label="Retour au tableau, note 2">2</a> <em>les chaînes du plugin (<code>nk-field-text</code>, <code>nk-placeholder</code>), les actions lancées quand un champ change (vider une valeur vide, <code>icon</code> qui suit le rôle), la raison pour laquelle un champ est signalé (<code>nk-stale-hint</code>)</em></li>
-<li id="note-11"><a href="#note-11-ref" class="note-marque" aria-label="Retour au tableau, note 3">3</a> <em>champ dans l'éditeur selon son <code>kind</code>, avec un libellé, un bouton de suppression et un cadre rouge ; contenu des lignes (<code>nk-row-fields</code>)</em></li>
+<li id="note-11"><a href="#note-11-ref" class="note-marque" aria-label="Retour au tableau, note 1">1</a> <em><code>select</code> / <code>nk-vocab-radios</code> (<code>vocab</code>), <code>nk-vocab-checkboxes</code> (<code>vocab-list</code>), <code>nk-value-input</code> (<code>value</code>), <code>nk-list-input</code> (<code>list</code>), <code>nk-date-input</code> (<code>date</code>) — qui écrit le champ de <code>currentTiddler</code> ; sans libellé ni bouton de suppression</em></li>
+<li id="note-12"><a href="#note-12-ref" class="note-marque" aria-label="Retour au tableau, note 2">2</a> <em>les chaînes du plugin (<code>nk-field-text</code>, <code>nk-placeholder</code>), les actions lancées quand un champ change (vider une valeur vide, <code>icon</code> qui suit le rôle), la raison pour laquelle un champ est signalé (<code>nk-stale-hint</code>)</em></li>
+<li id="note-13"><a href="#note-13-ref" class="note-marque" aria-label="Retour au tableau, note 3">3</a> <em><code>nk-field</code> : place le contrôle d'un champ dans l'éditeur selon son <code>kind</code>, avec un libellé, un bouton de suppression et un cadre rouge ; contenu des lignes (<code>nk-row-fields</code>)</em></li>
+<li id="note-14"><a href="#note-14-ref" class="note-marque" aria-label="Retour au tableau, note 4">4</a> <em><code>nk-pkm-*</code> : la valeur en lecture, le contrôle nu en édition), importé dans chaque tableau (<code>$:/tags/nk-dyntable/Procedure</code>)</em></li>
 </ol>
 <p class="intertitre"><strong>Les fichiers communs (racine de <code>src/pkm/</code>)</strong></p>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="fr-tableau-titre-7">
@@ -1401,7 +1432,7 @@
 </tr>
 <tr>
 <td data-cell="6-0"><code>language/lingo.tid</code></td>
-<td data-cell="6-1"><code>pkm-lingo</code> (rend du wikitext) et <code>pkm-lingo-text</code> (chaîne brute, pour les attributs) : les chaînes du plugin dans la langue du wiki, avec repli sur en-GB</td>
+<td data-cell="6-1"><code></code>… <sup><a href="#note-15" id="note-15-ref" class="note-marque" aria-label="Voir la note 1">1</a></sup></td>
 </tr>
 <tr>
 <td data-cell="7-0"><code>language/&lt;lang&gt;/fields.multids</code></td>
@@ -1409,11 +1440,11 @@
 </tr>
 <tr>
 <td data-cell="8-0"><code>language/&lt;lang&gt;/vocab.multids</code></td>
-<td data-cell="8-1">libellés <code></code>… <sup><a href="#note-12" id="note-12-ref" class="note-marque" aria-label="Voir la note *">*</a></sup></td>
+<td data-cell="8-1">libellés <code></code>… <sup><a href="#note-16" id="note-16-ref" class="note-marque" aria-label="Voir la note 2">2</a></sup></td>
 </tr>
 <tr>
 <td data-cell="9-0"><code>language/&lt;lang&gt;/editor.multids</code></td>
-<td data-cell="9-1">les chaînes de l'éditeur : génériques (<code>Fields/&lt;key&gt;</code>) et propres à un champ quand la formulation l'exige (<code>Fields/&lt;field&gt;/&lt;key&gt;</code>)</td>
+<td data-cell="9-1">les chaînes de l'éditeur :… <sup><a href="#note-17" id="note-17-ref" class="note-marque" aria-label="Voir la note 3">3</a></sup></td>
 </tr>
 <tr>
 <td data-cell="10-0"><code>language/&lt;lang&gt;/reference.multids</code>, <code>readme.multids</code>, <code>settings.multids</code></td>
@@ -1423,7 +1454,9 @@
 </table>
 </div>
 <ol class="notes-tableau">
-<li id="note-12"><a href="#note-12-ref" class="note-marque" aria-label="Retour au tableau, note *">*</a> <em><code>Vocab/&lt;field&gt;/&lt;value&gt;</code>, <code>…/Hint</code> facultatif, <code>…/Plural</code> des rôles, noms de groupe <code>Vocab/&lt;field&gt;/Group/&lt;slug&gt;</code> (+ <code>…/Hint</code>)</em></li>
+<li id="note-15"><a href="#note-15-ref" class="note-marque" aria-label="Retour au tableau, note 1">1</a> <em><code>pkm-lingo</code> (rend du wikitext) et <code>pkm-lingo-text</code> (chaîne brute, pour les attributs) : les chaînes du plugin dans la langue du wiki, avec repli sur en-GB</em></li>
+<li id="note-16"><a href="#note-16-ref" class="note-marque" aria-label="Retour au tableau, note 2">2</a> <em><code>Vocab/&lt;field&gt;/&lt;value&gt;</code>, <code>…/Hint</code> facultatif, <code>…/Plural</code> des rôles, noms de groupe <code>Vocab/&lt;field&gt;/Group/&lt;slug&gt;</code> (+ <code>…/Hint</code>)</em></li>
+<li id="note-17"><a href="#note-17-ref" class="note-marque" aria-label="Retour au tableau, note 3">3</a> <em>génériques (<code>Fields/&lt;key&gt;</code>) et propres à un champ quand la formulation l'exige (<code>Fields/&lt;field&gt;/&lt;key&gt;</code>)</em></li>
 </ol>
 <h2 id="fr-fonctionnement">Fonctionnement<a class="ancre" href="#fr-fonctionnement"><span class="visuellement-cache">Lien vers la section « Fonctionnement »</span><span aria-hidden="true">#</span></a></h2>
 <p class="intertitre"><strong>Le schéma</strong></p>
@@ -1483,13 +1516,13 @@
 </tr>
 <tr>
 <td data-cell="5-0"><code>wiki/tiddlers/system/</code></td>
-<td data-cell="5-1">config de dev : <code></code>… <sup><a href="#note-13" id="note-13-ref" class="note-marque" aria-label="Voir la note *">*</a></sup></td>
+<td data-cell="5-1">config de dev : <code></code>… <sup><a href="#note-18" id="note-18-ref" class="note-marque" aria-label="Voir la note *">*</a></sup></td>
 </tr>
 </tbody>
 </table>
 </div>
 <ol class="notes-tableau">
-<li id="note-13"><a href="#note-13-ref" class="note-marque" aria-label="Retour au tableau, note *">*</a> <em><code>$:/config/SyncFilter</code> (empêche les tiddlers de plugin poussés d'être écrits sur le disque), chemins de fichiers, mise en page et réglages de dyntable (le client HMR est chargé par <code>tw-dev</code> pour la session, jamais stocké ici)</em></li>
+<li id="note-18"><a href="#note-18-ref" class="note-marque" aria-label="Retour au tableau, note *">*</a> <em><code>$:/config/SyncFilter</code> (empêche les tiddlers de plugin poussés d'être écrits sur le disque), chemins de fichiers, mise en page et réglages de dyntable (le client HMR est chargé par <code>tw-dev</code> pour la session, jamais stocké ici)</em></li>
 </ol>
 <p>Pour ajouter un plugin compagnon, ajouter son <code>"nikorion/&lt;name&gt;"</code> à <code>wiki/tiddlywiki.info</code>. Rien d'autre : le serveur de dev surveille les sources de chaque plugin qui y est listé, et <code>$:/config/SyncFilter</code> exclut déjà tout tiddler <code>$:/plugins/nikorion/</code>.</p>
 <h2 id="fr-lors-dune-mise-à-jour-de-tiddlywiki">Lors d'une mise à jour de TiddlyWiki<a class="ancre" href="#fr-lors-dune-mise-à-jour-de-tiddlywiki"><span class="visuellement-cache">Lien vers la section « Lors d'une mise à jour de TiddlyWiki »</span><span aria-hidden="true">#</span></a></h2>
