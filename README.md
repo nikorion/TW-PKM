@@ -9,7 +9,7 @@
 
 Source of the [TiddlyWiki](https://tiddlywiki.com) plugin `$:/plugins/nikorion/pkm`, for a personal knowledge management (PKM) wiki: the fields a tiddler can carry, their controlled vocabularies, icons, labels and translations, a read API, and the controls that edit these fields in the tiddler editor and in the columns of [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table). Pure wikitext and CSS, no JavaScript, no core tiddler overridden. The repository also holds the integration wiki, which loads the plugin with its companion plugins on a few demo tiddlers.
 
-This README is for whoever wants to change the plugin. What the fields mean for a wiki user, and how to use them in wikitext, is the plugin's own readme (`src/pkm/language/<lang>/readme.tid`). The [online demo](https://nikorion.github.io/TW-PKM/) is the integration wiki, with a Playground.
+This README is for whoever wants to change the plugin. What the fields mean for a wiki user, and how to use them in wikitext, is the plugin's own readme (`src/pkm/language/<lang>/readme.tid`). The [online demo](https://nikorion.github.io/TW-PKM/) is the integration wiki, with a Demo page.
 
 ## Getting started
 
@@ -110,9 +110,9 @@ This part is in three layers. `controls/` draws and writes a field's value; `edi
 |---|---|
 | `wiki/tiddlywiki.info` | the plugins, the languages, the `plugin-json` and `demo` builds |
 | `wiki/tiddlers/About.tid` | opened first: what this wiki is (a digital garden grown out of a PKM practice) |
-| `wiki/tiddlers/Playground.tid` | the entry page: the demo tiddlers in a table, and what to try |
+| `wiki/tiddlers/Demo.tid` | the entry page: the demo tiddlers in a table, and what to try |
 | `wiki/tiddlers/demo/` | demo tiddlers (tag `PKM Demo`), one per kind of role |
-| `wiki/tiddlers/language/<lang>/*.multids` | the strings of About and the Playground, one file each, through `dev-lingo` (Dev Lingo plugin, in tw-dev) |
+| `wiki/tiddlers/language/<lang>/*.multids` | the strings of About and Demo, one file each, through `dev-lingo` (Dev Lingo plugin, in tw-dev) |
 | `wiki/tiddlers/system/` | dev config: `$:/config/SyncFilter` (keeps pushed plugin tiddlers out of the disk), file paths, layout and dyntable settings (the HMR client is loaded by `tw-dev` for the session, never stored here) |
 
 To add a companion plugin, add its `"nikorion/<name>"` to `wiki/tiddlywiki.info`. Nothing else: the dev server watches the sources of every plugin listed there, and `$:/config/SyncFilter` already excludes every `$:/plugins/nikorion/` tiddler.

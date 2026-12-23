@@ -9,7 +9,7 @@
 
 Sources du plugin [TiddlyWiki](https://tiddlywiki.com) `$:/plugins/nikorion/pkm`, pour un wiki de gestion des connaissances personnelles (PKM, *personal knowledge management*) : les champs que peut porter un tiddler, leurs vocabulaires contrôlés, icônes, libellés et traductions, une API de lecture, et les contrôles qui éditent ces champs dans l'éditeur de tiddler et dans les colonnes de [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table). Du wikitext et du CSS purs, sans JavaScript, sans aucun tiddler du core surchargé. Le dépôt contient aussi le wiki d'intégration, qui charge le plugin avec ses plugins compagnons sur quelques tiddlers de démonstration.
 
-Ce README s'adresse à qui veut modifier le plugin. Ce que signifient les champs pour un utilisateur du wiki, et comment s'en servir en wikitext, relève du readme du plugin lui-même (`src/pkm/language/<lang>/readme.tid`). La [démo en ligne](https://nikorion.github.io/TW-PKM/) est le wiki d'intégration, avec un Playground.
+Ce README s'adresse à qui veut modifier le plugin. Ce que signifient les champs pour un utilisateur du wiki, et comment s'en servir en wikitext, relève du readme du plugin lui-même (`src/pkm/language/<lang>/readme.tid`). La [démo en ligne](https://nikorion.github.io/TW-PKM/) est le wiki d'intégration, avec une page Demo.
 
 ## Prise en main
 
@@ -110,9 +110,9 @@ Cette partie est en trois couches. `controls/` dessine et écrit la valeur d'un 
 |---|---|
 | `wiki/tiddlywiki.info` | les plugins, les langues, les builds `plugin-json` et `demo` |
 | `wiki/tiddlers/About.tid` | ouvert en premier : ce qu'est ce wiki (un digital garden issu d'une pratique de PKM) |
-| `wiki/tiddlers/Playground.tid` | la page d'entrée : les tiddlers de démo dans un tableau, et ce qu'on peut essayer |
+| `wiki/tiddlers/Demo.tid` | la page d'entrée : les tiddlers de démo dans un tableau, et ce qu'on peut essayer |
 | `wiki/tiddlers/demo/` | tiddlers de démo (tag `PKM Demo`), un par type de rôle |
-| `wiki/tiddlers/language/<lang>/*.multids` | les chaînes d'About et du Playground, un fichier chacun, via `dev-lingo` (plugin Dev Lingo, dans tw-dev) |
+| `wiki/tiddlers/language/<lang>/*.multids` | les chaînes d'About et de Demo, un fichier chacun, via `dev-lingo` (plugin Dev Lingo, dans tw-dev) |
 | `wiki/tiddlers/system/` | config de dev : `$:/config/SyncFilter` (empêche les tiddlers de plugin poussés d'être écrits sur le disque), chemins de fichiers, mise en page et réglages de dyntable (le client HMR est chargé par `tw-dev` pour la session, jamais stocké ici) |
 
 Pour ajouter un plugin compagnon, ajouter son `"nikorion/<name>"` à `wiki/tiddlywiki.info`. Rien d'autre : le serveur de dev surveille les sources de chaque plugin qui y est listé, et `$:/config/SyncFilter` exclut déjà tout tiddler `$:/plugins/nikorion/`.

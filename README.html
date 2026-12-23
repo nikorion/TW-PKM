@@ -54,7 +54,7 @@
   --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
   --mesure: 32.9em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
-  --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
+  --mesure-large: 54em; /* plafond de la liste « Sources » seulement : tableaux et code vont jusqu'à la marge droite de la page */
   --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
   --rayon: 0.75rem;
   --rayon-petit: 0.4rem;
@@ -962,7 +962,7 @@
 <strong>Experimental — not ready for use.</strong> PKM is still being designed: its fields, their values and the titles of its tiddlers can change from one version to the next, with no automatic migration. Do not use it yet in a wiki you rely on: try it in the <a href="https://nikorion.github.io/TW-PKM/" class="externe avec-fin" rel="noopener">online <span class="mot-fin">demo</span></a> or in a throwaway wiki.<p></p>
 </div>
 <p>Source of the <a href="https://tiddlywiki.com" class="externe avec-fin" rel="noopener"><span class="mot-fin">TiddlyWiki</span></a> plugin <code>$:/plugins/nikorion/pkm</code>, for a personal knowledge management (PKM) wiki: the fields a tiddler can carry, their controlled vocabularies, icons, labels and translations, a read API, and the controls that edit these fields in the tiddler editor and in the columns of <a href="https://github.com/nikorion/TW-Dynamic-Table" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> <span class="mot-fin">TW-Dynamic-Table</span></span></a>. Pure wikitext and CSS, no JavaScript, no core tiddler overridden. The repository also holds the integration wiki, which loads the plugin with its companion plugins on a few demo tiddlers.</p>
-<p>This README is for whoever wants to change the plugin. What the fields mean for a wiki user, and how to use them in wikitext, is the plugin's own readme (<code>src/pkm/language/&lt;lang&gt;/readme.tid</code>). The <a href="https://nikorion.github.io/TW-PKM/" class="externe avec-fin" rel="noopener">online <span class="mot-fin">demo</span></a> is the integration wiki, with a Playground.</p>
+<p>This README is for whoever wants to change the plugin. What the fields mean for a wiki user, and how to use them in wikitext, is the plugin's own readme (<code>src/pkm/language/&lt;lang&gt;/readme.tid</code>). The <a href="https://nikorion.github.io/TW-PKM/" class="externe avec-fin" rel="noopener">online <span class="mot-fin">demo</span></a> is the integration wiki, with a Demo page.</p>
 </div>
 <p class="badges"><img src="https://img.shields.io/badge/status-experimental-orange" alt="Status" loading="lazy" decoding="async"></p>
 </div>
@@ -1212,7 +1212,7 @@
 <td data-cell="1-1">opened first: what this wiki is (a digital garden grown out of a PKM practice)</td>
 </tr>
 <tr>
-<td data-cell="2-0"><code>wiki/tiddlers/Playground.tid</code></td>
+<td data-cell="2-0"><code>wiki/tiddlers/Demo.tid</code></td>
 <td data-cell="2-1">the entry page: the demo tiddlers in a table, and what to try</td>
 </tr>
 <tr>
@@ -1221,7 +1221,7 @@
 </tr>
 <tr>
 <td data-cell="4-0"><code>wiki/tiddlers/language/&lt;lang&gt;/*.multids</code></td>
-<td data-cell="4-1">the strings of About and the Playground, one file each, through <code>dev-lingo</code> (Dev Lingo plugin, in tw-dev)</td>
+<td data-cell="4-1">the strings of About and Demo, one file each, through <code>dev-lingo</code> (Dev Lingo plugin, in tw-dev)</td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>wiki/tiddlers/system/</code></td>
@@ -1253,7 +1253,7 @@
 </div>
 <footer class="pied" aria-label="English">
 <div class="grille">
-<p>Page generated from <code>README.md</code> · <time datetime="2026-12-02">December 2, 2026</time> · <a href="#en-contenu">Back to top</a></p>
+<p>Page generated from <code>README.md</code> · <time datetime="2026-12-23">December 23, 2026</time> · <a href="#en-contenu">Back to top</a></p>
 <ul class="normes" aria-label="Standards and conventions followed"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA: no violation detected by axe-core (automated check, not exhaustive)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">Valid HTML: html-validate, recommended rules, 0 errors</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Offline, no trackers: system fonts, no external script or stylesheet</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Full keyboard support: skip link, contents (Alt+S, arrows), every control reachable</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Reduced motion honoured: animations off when the system asks for it</span></li></ul>
 </div>
 </footer></div>
@@ -1269,7 +1269,7 @@
 <strong>Expérimental — pas encore prêt à l'emploi.</strong> PKM est encore en conception : ses champs, leurs valeurs et les titres de ses tiddlers peuvent changer d'une version à l'autre, sans migration automatique. Ne l'utilisez pas encore dans un wiki auquel vous tenez : essayez-le dans la <a href="https://nikorion.github.io/TW-PKM/" class="externe avec-fin" rel="noopener">démo en <span class="mot-fin">ligne</span></a> ou dans un wiki jetable.<p></p>
 </div>
 <p>Sources du plugin <a href="https://tiddlywiki.com" class="externe avec-fin" rel="noopener"><span class="mot-fin">TiddlyWiki</span></a> <code>$:/plugins/nikorion/pkm</code>, pour un wiki de gestion des connaissances personnelles (PKM, <em>personal knowledge management</em>) : les champs que peut porter un tiddler, leurs vocabulaires contrôlés, icônes, libellés et traductions, une API de lecture, et les contrôles qui éditent ces champs dans l'éditeur de tiddler et dans les colonnes de <a href="https://github.com/nikorion/TW-Dynamic-Table" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> <span class="mot-fin">TW-Dynamic-Table</span></span></a>. Du wikitext et du CSS purs, sans JavaScript, sans aucun tiddler du core surchargé. Le dépôt contient aussi le wiki d'intégration, qui charge le plugin avec ses plugins compagnons sur quelques tiddlers de démonstration.</p>
-<p>Ce README s'adresse à qui veut modifier le plugin. Ce que signifient les champs pour un utilisateur du wiki, et comment s'en servir en wikitext, relève du readme du plugin lui-même (<code>src/pkm/language/&lt;lang&gt;/readme.tid</code>). La <a href="https://nikorion.github.io/TW-PKM/" class="externe avec-fin" rel="noopener">démo en <span class="mot-fin">ligne</span></a> est le wiki d'intégration, avec un Playground.</p>
+<p>Ce README s'adresse à qui veut modifier le plugin. Ce que signifient les champs pour un utilisateur du wiki, et comment s'en servir en wikitext, relève du readme du plugin lui-même (<code>src/pkm/language/&lt;lang&gt;/readme.tid</code>). La <a href="https://nikorion.github.io/TW-PKM/" class="externe avec-fin" rel="noopener">démo en <span class="mot-fin">ligne</span></a> est le wiki d'intégration, avec une page Demo.</p>
 </div>
 <p class="badges"><img src="https://img.shields.io/badge/status-experimental-orange" alt="Status" loading="lazy" decoding="async"></p>
 </div>
@@ -1521,7 +1521,7 @@
 <td data-cell="1-1">ouvert en premier : ce qu'est ce wiki (un digital garden issu d'une pratique de PKM)</td>
 </tr>
 <tr>
-<td data-cell="2-0"><code>wiki/tiddlers/Playground.tid</code></td>
+<td data-cell="2-0"><code>wiki/tiddlers/Demo.tid</code></td>
 <td data-cell="2-1">la page d'entrée : les tiddlers de démo dans un tableau, et ce qu'on peut essayer</td>
 </tr>
 <tr>
@@ -1530,7 +1530,7 @@
 </tr>
 <tr>
 <td data-cell="4-0"><code>wiki/tiddlers/language/&lt;lang&gt;/*.multids</code></td>
-<td data-cell="4-1">les chaînes d'About et du Playground, un fichier chacun, via <code>dev-lingo</code> (plugin Dev Lingo, dans tw-dev)</td>
+<td data-cell="4-1">les chaînes d'About et de Demo, un fichier chacun, via <code>dev-lingo</code> (plugin Dev Lingo, dans tw-dev)</td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>wiki/tiddlers/system/</code></td>
@@ -1562,7 +1562,7 @@
 </div>
 <footer class="pied" aria-label="Français">
 <div class="grille">
-<p>Page générée depuis <code>README.fr.md</code> · <time datetime="2026-12-02">2 décembre 2026</time> · <a href="#fr-contenu">Haut de page</a></p>
+<p>Page générée depuis <code>README.fr.md</code> · <time datetime="2026-12-23">23 décembre 2026</time> · <a href="#fr-contenu">Haut de page</a></p>
 <ul class="normes" aria-label="Normes et conventions respectées"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA : aucune violation détectée par axe-core (contrôle automatique, non exhaustif)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">HTML valide : html-validate, règles recommandées, 0 erreur</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Hors ligne, sans traceur : polices système, aucun script ni style externe</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Clavier complet : lien d’évitement, sommaire (Alt+S, flèches), tous les contrôles atteignables</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Mouvement réduit respecté : animations coupées si le système le demande</span></li></ul>
 </div>
 </footer></div>

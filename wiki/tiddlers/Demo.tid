@@ -1,0 +1,22 @@
+created: 20260929201444344
+creator: nikorion
+modified: 20260929233626254
+modifier: nikorion
+title: Demo
+type: text/vnd.tiddlywiki
+
+<<dev-lingo "Demo/Intro">>
+
+<<dev-lingo "Demo/TableHeading" mode="block">>
+
+<<dev-lingo "Demo/TableBody">>
+
+<<dyntable filter:"[tag[PKM Demo]]" fields:"title nk-size role maturity lifecycle needs status priority due project epistemology regime deviation disciplines technology equipment" stateTiddler:"Demo/demo" footer:"sum" class="thead-dark table-tight table-rounded-3 table-sides table-center text-center">>
+
+<<dev-lingo "Demo/EditorHeading" mode="block">>
+
+<<dev-lingo "Demo/EditorBody">>
+
+<<dev-lingo "Demo/SchemaHeading" mode="block">>
+
+<<dev-lingo "Demo/SchemaBody">>

@@ -12,4 +12,4 @@ tags: [[PKM Demo]]
 title: Merge the Companion Plugins into PKM
 type: text/vnd.tiddlywiki
 
-Fold Dynamic Table, Static Table and Tiny Bootstrap into the PKM plugin. Dropped: the companions stay standalone plugins that work without PKM. Its row in the Playground's table has a faint red background.
+Fold Dynamic Table, Static Table and Tiny Bootstrap into the PKM plugin. Dropped: the companions stay standalone plugins that work without PKM. Its row in the Demo's table has a faint red background.
