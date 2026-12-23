@@ -3,7 +3,7 @@
   "plugins": [
     "nikorion/pkm",
     "nikorion/dyntable",
-    "nikorion/table",
+    "nikorion/components",
     "nikorion/math",
     "nikorion/chart",
     "nikorion/font-manager",
