@@ -21,7 +21,7 @@ pnpm dev     # integration wiki (wiki/) + hot reload; the URL (random free port)
 pnpm build   # dist/TW-PKM-Plugin.json + docs/ (demo wiki, published by CI)
 ```
 
-The dev wiki takes the Folio theme from the local sources of [TW-Themes](https://github.com/nikorion/TW-Themes). The demo does not hold it: it loads the published theme when it opens (`demo/online-theme.tid`), and opens with Vanilla if it cannot.
+The dev wiki takes the Folio theme from the local sources of [TW-Themes](https://github.com/nikorion/TW-Themes). The demo does not hold it, nor Scroll Layout: it loads the published ones when it opens (`demo/online-theme.tid`), and opens with Vanilla if it cannot.
 
 `pnpm dev` watches the sources of every plugin the wiki loads, PKM and its companions, as well as `wiki/tiddlers`: an edit to any of them is pushed straight into the browser tab already open, and a `plugin.info` or JavaScript module change restarts the server. **Do not reload the tab to see a change**: the page would come back as the server loaded it at boot, losing what was pushed since. Stop with Ctrl+C twice.
 
@@ -106,7 +106,7 @@ This part is in three layers. `controls/` draws and writes a field's value; `edi
 
 ## The integration wiki
 
-`wiki/` loads PKM with every companion plugin — standalone plugins meant for the same digital garden, which PKM does not require: [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table) (editable tables that know nothing of the schema, which PKM teaches through the table's extension points), TW-Components, TW-Math, TW-Chart, TW-Font-Manager, TW-Hover-Tilt, TW-Plugin-Info-Tree, TW-Scroll-Layout and TW-Tiny-Bootstrap. [TW-Detect-Language](https://github.com/nikorion/TW-Detect-Language) opens it in the browser's language (en-GB, fr-FR); the Dev Lingo plugin of [tw-dev](https://github.com/nikorion/tw-dev) translates the wiki's own content.
+`wiki/` loads PKM with every companion plugin — standalone plugins meant for the same digital garden, which PKM does not require: [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table) (editable tables that know nothing of the schema, which PKM teaches through the table's extension points), TW-Components, TW-Math, TW-Chart, TW-Font-Manager, TW-Hover-Tilt, TW-Plugin-Info-Tree, TW-Tiny-Bootstrap and Scroll Layout. Scroll Layout comes from [TW-Themes](https://github.com/nikorion/TW-Themes), as do the Folio theme of the wiki, its palettes and its fonts. [TW-Detect-Language](https://github.com/nikorion/TW-Detect-Language) opens it in the browser's language (en-GB, fr-FR); the Dev Lingo plugin of [tw-dev](https://github.com/nikorion/tw-dev) translates the wiki's own content.
 
 | Path | Role |
 |---|---|
@@ -115,7 +115,8 @@ This part is in three layers. `controls/` draws and writes a field's value; `edi
 | `wiki/tiddlers/Demo.tid` | the entry page: the demo tiddlers in a table, and what to try |
 | `wiki/tiddlers/demo/` | demo tiddlers (tag `PKM Demo`), one per kind of role |
 | `wiki/tiddlers/language/<lang>/*.multids` | the strings of About and Demo, one file each, through `dev-lingo` (Dev Lingo plugin, in tw-dev) |
-| `wiki/tiddlers/system/` | dev config: `$:/config/SyncFilter` (keeps pushed plugin tiddlers out of the disk), file paths, layout and dyntable settings (the HMR client is loaded by `tw-dev` for the session, never stored here) |
+| `wiki/tiddlers/system/` | dev config: `$:/config/SyncFilter` (keeps pushed plugin tiddlers out of the disk), file paths, theme and dyntable settings (the HMR client is loaded by `tw-dev` for the session, never stored here) |
+| `demo/online-theme.tid` | added to the demo build only: loads the theme published by TW-Themes |
 
 To add a companion plugin, add its `"nikorion/<name>"` to `wiki/tiddlywiki.info`. Nothing else: the dev server watches the sources of every plugin listed there, and `$:/config/SyncFilter` already excludes every `$:/plugins/nikorion/` tiddler.
 

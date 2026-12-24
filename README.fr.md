@@ -21,7 +21,7 @@ pnpm dev     # wiki d'intégration (wiki/) + rechargement à chaud ; l'URL (port
 pnpm build   # dist/TW-PKM-Plugin.json + docs/ (wiki de démo, publié par la CI)
 ```
 
-Le wiki de dev prend le thème Folio dans les sources locales de [TW-Themes](https://github.com/nikorion/TW-Themes). La démo ne le contient pas : elle charge le thème publié à son ouverture (`demo/online-theme.tid`), et s'ouvre avec Vanilla si elle n'y parvient pas.
+Le wiki de dev prend le thème Folio dans les sources locales de [TW-Themes](https://github.com/nikorion/TW-Themes). La démo ne contient ni ce thème ni Scroll Layout : elle charge leur version publiée à son ouverture (`demo/online-theme.tid`), et s'ouvre avec Vanilla si elle n'y parvient pas.
 
 `pnpm dev` surveille les sources de tous les plugins que charge le wiki, PKM et ses compagnons, ainsi que `wiki/tiddlers` : une modification de l'un d'eux est poussée directement dans l'onglet de navigateur déjà ouvert, et une modification de `plugin.info` ou d'un module JavaScript redémarre le serveur. **Ne pas recharger l'onglet pour voir une modification** : la page reviendrait telle que le serveur l'a chargée au démarrage, en perdant ce qui a été poussé depuis. Arrêter avec deux Ctrl+C.
 
@@ -106,7 +106,7 @@ Cette partie est en trois couches. `controls/` dessine et écrit la valeur d'un 
 
 ## Le wiki d'intégration
 
-`wiki/` charge PKM avec tous les plugins compagnons — des plugins autonomes destinés au même digital garden, dont PKM n'a pas besoin : [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table) (des tableaux éditables qui ignorent tout du schéma, que PKM leur fait connaître par les points d'extension du tableau), TW-Components, TW-Math, TW-Chart, TW-Font-Manager, TW-Hover-Tilt, TW-Plugin-Info-Tree, TW-Scroll-Layout et TW-Tiny-Bootstrap. [TW-Detect-Language](https://github.com/nikorion/TW-Detect-Language) l'ouvre dans la langue du navigateur (en-GB, fr-FR) ; le plugin Dev Lingo de [tw-dev](https://github.com/nikorion/tw-dev) traduit le contenu propre du wiki.
+`wiki/` charge PKM avec tous les plugins compagnons — des plugins autonomes destinés au même digital garden, dont PKM n'a pas besoin : [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table) (des tableaux éditables qui ignorent tout du schéma, que PKM leur fait connaître par les points d'extension du tableau), TW-Components, TW-Math, TW-Chart, TW-Font-Manager, TW-Hover-Tilt, TW-Plugin-Info-Tree, TW-Tiny-Bootstrap et Scroll Layout. Scroll Layout vient de [TW-Themes](https://github.com/nikorion/TW-Themes), comme le thème Folio du wiki, ses palettes et ses polices. [TW-Detect-Language](https://github.com/nikorion/TW-Detect-Language) l'ouvre dans la langue du navigateur (en-GB, fr-FR) ; le plugin Dev Lingo de [tw-dev](https://github.com/nikorion/tw-dev) traduit le contenu propre du wiki.
 
 | Chemin | Rôle |
 |---|---|
@@ -115,7 +115,8 @@ Cette partie est en trois couches. `controls/` dessine et écrit la valeur d'un 
 | `wiki/tiddlers/Demo.tid` | la page d'entrée : les tiddlers de démo dans un tableau, et ce qu'on peut essayer |
 | `wiki/tiddlers/demo/` | tiddlers de démo (tag `PKM Demo`), un par type de rôle |
 | `wiki/tiddlers/language/<lang>/*.multids` | les chaînes d'About et de Demo, un fichier chacun, via `dev-lingo` (plugin Dev Lingo, dans tw-dev) |
-| `wiki/tiddlers/system/` | config de dev : `$:/config/SyncFilter` (empêche les tiddlers de plugin poussés d'être écrits sur le disque), chemins de fichiers, mise en page et réglages de dyntable (le client HMR est chargé par `tw-dev` pour la session, jamais stocké ici) |
+| `wiki/tiddlers/system/` | config de dev : `$:/config/SyncFilter` (empêche les tiddlers de plugin poussés d'être écrits sur le disque), chemins de fichiers, thème et réglages de dyntable (le client HMR est chargé par `tw-dev` pour la session, jamais stocké ici) |
+| `demo/online-theme.tid` | ajouté au seul build de la démo : charge le thème publié par TW-Themes |
 
 Pour ajouter un plugin compagnon, ajouter son `"nikorion/<name>"` à `wiki/tiddlywiki.info`. Rien d'autre : le serveur de dev surveille les sources de chaque plugin qui y est listé, et `$:/config/SyncFilter` exclut déjà tout tiddler `$:/plugins/nikorion/`.
 
