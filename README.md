@@ -21,6 +21,8 @@ pnpm dev     # integration wiki (wiki/) + hot reload; the URL (random free port)
 pnpm build   # dist/TW-PKM-Plugin.json + docs/ (demo wiki, published by CI)
 ```
 
+The dev wiki takes the Folio theme from the local sources of [TW-Themes](https://github.com/nikorion/TW-Themes). The demo does not hold it: it loads the published theme when it opens (`demo/online-theme.tid`), and opens with Vanilla if it cannot.
+
 `pnpm dev` watches the sources of every plugin the wiki loads, PKM and its companions, as well as `wiki/tiddlers`: an edit to any of them is pushed straight into the browser tab already open, and a `plugin.info` or JavaScript module change restarts the server. **Do not reload the tab to see a change**: the page would come back as the server loaded it at boot, losing what was pushed since. Stop with Ctrl+C twice.
 
 To load the plugin in another Node.js wiki, symlink `src/pkm` as `$TIDDLYWIKI_PLUGIN_PATH/nikorion/pkm` and list `"nikorion/pkm"` in that wiki's `tiddlywiki.info`. Requires TiddlyWiki ≥ 5.3.0.

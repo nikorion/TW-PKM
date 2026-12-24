@@ -43,6 +43,8 @@
     "demo": [
       "--output",
       "docs",
+      "--load",
+      "demo",
       "--render",
       "$:/core/templates/exporters/JsonFile",
       "TW-PKM-Plugin.json",
@@ -69,7 +71,7 @@
       "text/plain",
       "",
       "publishFilter",
-      "-[[$:/config/SyncFilter]] -[[$:/config/FileSystemPaths]] -[[$:/config/OriginalTiddlerPaths]] -[[$:/plugins/kookma/commander]] -[[$:/plugins/oeyoews/tiddlywiki-codemirror-6]] -[[$:/plugins/wikilabs/link-to-tabs]] -[[$:/plugins/wikilabs/link-to-tabs/config]]",
+      "-[[$:/themes/nikorion/folio]] -[[$:/plugins/nikorion/palettes]] -[[$:/plugins/nikorion/fonts]] -[[$:/plugins/nikorion/scroll-layout]] -[[$:/config/SyncFilter]] -[[$:/config/FileSystemPaths]] -[[$:/config/OriginalTiddlerPaths]] -[[$:/plugins/kookma/commander]] -[[$:/plugins/oeyoews/tiddlywiki-codemirror-6]] -[[$:/plugins/wikilabs/link-to-tabs]] -[[$:/plugins/wikilabs/link-to-tabs/config]]",
       "--render",
       "$:/core/templates/tiddlywiki5.js",
       "[[tiddlywikicore-]addsuffix<version>addsuffix[.js]]",
