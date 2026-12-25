@@ -6,7 +6,6 @@
     "nikorion/components",
     "nikorion/math",
     "nikorion/chart",
-    "nikorion/font-manager",
     "nikorion/hover-tilt",
     "tiddlywiki/highlight",
     "tiddlywiki/katex",
