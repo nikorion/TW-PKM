@@ -8,7 +8,6 @@
     "nikorion/chart",
     "nikorion/font-manager",
     "nikorion/hover-tilt",
-    "nikorion/plugin-info-tree",
     "tiddlywiki/highlight",
     "tiddlywiki/katex",
     "nikorion/folio",
