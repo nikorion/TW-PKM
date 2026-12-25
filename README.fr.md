@@ -106,7 +106,7 @@ Cette partie est en trois couches. `controls/` dessine et écrit la valeur d'un 
 
 ## Le wiki d'intégration
 
-`wiki/` charge PKM avec tous les plugins compagnons — des plugins autonomes destinés au même digital garden, dont PKM n'a pas besoin : [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table) (des tableaux éditables qui ignorent tout du schéma, que PKM leur fait connaître par les points d'extension du tableau), TW-Components, TW-Math, TW-Chart, TW-Font-Manager, TW-Hover-Tilt, TW-Plugin-Info-Tree, TW-Tiny-Bootstrap et Scroll Layout. Scroll Layout vient de [TW-Themes](https://github.com/nikorion/TW-Themes), comme le thème Folio du wiki, ses palettes et ses polices. [TW-Detect-Language](https://github.com/nikorion/TW-Detect-Language) l'ouvre dans la langue du navigateur (en-GB, fr-FR) ; le plugin Dev Lingo de [tw-dev](https://github.com/nikorion/tw-dev) traduit le contenu propre du wiki.
+`wiki/` charge PKM avec tous les plugins compagnons — des plugins autonomes destinés au même digital garden, dont PKM n'a pas besoin : [TW-Dynamic-Table](https://github.com/nikorion/TW-Dynamic-Table) (des tableaux éditables qui ignorent tout du schéma, que PKM leur fait connaître par les points d'extension du tableau), TW-Components, TW-Math, TW-Chart, TW-Font-Manager, TW-Hover-Tilt, TW-Plugin-Info-Tree et Scroll Layout. Scroll Layout vient de [TW-Themes](https://github.com/nikorion/TW-Themes), comme le thème Folio du wiki, ses palettes et ses polices. [TW-Detect-Language](https://github.com/nikorion/TW-Detect-Language) l'ouvre dans la langue du navigateur (en-GB, fr-FR) ; le plugin Dev Lingo de [tw-dev](https://github.com/nikorion/tw-dev) traduit le contenu propre du wiki.
 
 | Chemin | Rôle |
 |---|---|
