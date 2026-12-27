@@ -97,14 +97,15 @@ tags: $:/tags/Global
 	flagged too, naming the stale fields. Only a field with its own `Fields/<field>/Conflict/Hint`
 	string takes part (`role` does), so no field is named here; `…/Conflict/NoRole/Hint` when
 	the tiddler has no role. `$fields$` is replaced by the stale fields' labels. Nothing when
-	no field is stale. (`:map`, even `:map:flat`, turns an empty run into "": hence `:and`
-	and the final `!match[]`.)
+	no field is stale. (`:map`, even `:map:flat`, turns an empty run into "": hence the
+	`:filter` and the final `!match[]`. Not `:and`, which evaluates its run even after an
+	empty one: every cell of a table then looked for stale fields, at each keystroke.)
 -->
 \function nk-stale-fields(tiddler) [function[pkm-all-fields]] :filter[function[pkm-is-stale],<currentTiddler>,<tiddler>]
 \function nk-stale-labels(tiddler) [function[nk-stale-fields],<tiddler>] :map[function[pkm-field-label],<currentTiddler>] +[join[, ]!match[]]
 \function nk-conflict-text(field,tiddler) [<tiddler>!has[role]] :then[function[nk-field-text-own],<field>,[Conflict/NoRole/Hint]] :else[function[nk-field-text-own],<field>,[Conflict/Hint]]
 \function nk-conflict-hint(field,tiddler)
-[function[nk-field-text-own],<field>,[Conflict/Hint]] :and[function[nk-stale-labels],<tiddler>] :map[function[nk-conflict-text],<field>,<tiddler>search-replace[$fields$],<currentTiddler>] +[!match[]]
+[function[nk-field-text-own],<field>,[Conflict/Hint]] :filter[function[nk-stale-labels],<tiddler>] :map[function[nk-stale-labels],<tiddler>] :map[function[nk-conflict-text],<field>,<tiddler>search-replace[$fields$],<currentTiddler>] +[!match[]]
 \end
 
 <!-- Why a field is flagged, stale or in conflict; empty when it is not. What the editor and the table cells both test. -->

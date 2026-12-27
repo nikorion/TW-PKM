@@ -99,8 +99,9 @@ type: text/vnd.tiddlywiki
 	does not apply to it (its role changed since) —, else nothing:
 	`[function[pkm-is-stale],[status],<currentTiddler>]`. A consumer shows such a value
 	so that it can be seen and cleared, rather than lurk unseen yet still matched by filters.
+	The `:filter` run is only evaluated for a field that holds a value, unlike a `-` run.
 -->
-\function pkm-is-stale(field,tiddler) [<tiddler>has<field>] -[function[pkm-applies-to],<field>,<tiddler>then<tiddler>]
+\function pkm-is-stale(field,tiddler) [<tiddler>has<field>] :filter[function[pkm-applies-to],<field>,<tiddler>else[no]match[no]]
 
 <!--
 	"actual value: <value>", in the wiki's language: what a tooltip says of a value shown
@@ -202,7 +203,7 @@ type: text/vnd.tiddlywiki
 -->
 \function pkm-tones--of(field,tiddler) [<tiddler>get<field>enlist-input[]] :map:flat[function[pkm-vocab-tone],<field>,<currentTiddler>]
 \function pkm-tones(tiddler)
-[function[pkm-all-fields]] :filter[function[pkm-field-kind],<currentTiddler>prefix[vocab]] :filter[function[pkm-applies-to],<currentTiddler>,<tiddler>] :map:flat[function[pkm-tones--of],<currentTiddler>,<tiddler>] +[!is[blank]each:value[]]
+[function[pkm-all-fields]] :filter[<tiddler>has<currentTiddler>] :filter[function[pkm-field-kind],<currentTiddler>prefix[vocab]] :filter[function[pkm-applies-to],<currentTiddler>,<tiddler>] :map:flat[function[pkm-tones--of],<currentTiddler>,<tiddler>] +[!is[blank]each:value[]]
 \end
 
 <!--
