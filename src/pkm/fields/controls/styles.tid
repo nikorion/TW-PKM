@@ -4,14 +4,21 @@ type: text/vnd.tiddlywiki
 
 \rules only filteredtranscludeinline transcludeinline macrodef macrocallinline
 
-/* The controls themselves (controls/), wherever they are placed: the editor (editor/styles) and table cells (dyntable/styles) add their own layout around them. */
+/*
+	The controls themselves (controls/), wherever they are placed: the editor (editor/styles) and table cells (dyntable/styles) add their own layout around them.
+
+	The look of an input, an arrow, a menu (border, padding, radius, focus) is the theme's: the controls carry
+	the core's classes, and nothing here sets it again. What is set here is layout, and the few things no
+	theme can know, in colours of the palette. A role of the nikorion palettes (`--tpc-nk-…`) always
+	falls back to a key every palette has.
+*/
 
 /* Radio buttons side by side, wrapping when the room is short. */
 .nk-radio-group {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 2px 14px;
+	gap: 2px 16px;
 }
 
 .nk-radio-group .tc-radio {
@@ -23,10 +30,10 @@ type: text/vnd.tiddlywiki
 	font-style: italic;
 }
 
-/* A space between the radio button or checkbox and the icon that starts the value. */
+/* A space between the radio button or checkbox and the icon that starts the value, well under the gap to the next choice. */
 .nk-radio-group .tc-radio > span,
 .nk-check .tc-checkbox > span {
-	margin-inline-start: 0.4em;
+	margin-inline-start: 0.2em;
 }
 
 /* Project: one value, typed or picked, so the input is sized for a name. */
@@ -46,9 +53,10 @@ type: text/vnd.tiddlywiki
 	max-width: 100%;
 }
 
-/* The dropdown arrow sits apart from the input rather than against it. */
-.nk-single-control .tc-btn-dropdown {
-	margin-inline-start: 8px;
+/* The input and its arrow stay on one line. */
+.nk-single-control > .tc-type-selector {
+	display: flex;
+	align-items: center;
 }
 
 /* Drop the suggestions right under the input rather than after the flex row. */
@@ -60,25 +68,21 @@ type: text/vnd.tiddlywiki
 	z-index: 1000;
 }
 
-.nk-dropdown-item {
-	display: block;
-	width: 100%;
-	text-align: left;
-	padding: 3px 14px;
+/* An item reads as text, on the surface of the tabs when hovered; the one chosen with the arrow keys is left to the theme. */
+.nk-dropdown-item:not(.tc-tag-button-selected) {
 	color: <<colour foreground>>;
 }
 
-.nk-dropdown-item:hover {
-	background-color: <<colour dropdown-background>>;
-	color: <<colour foreground>>;
+.nk-dropdown-item:not(.tc-tag-button-selected):hover {
+	background-color: <<colour tab-background>>;
 	text-decoration: none;
 }
 
 /*
 	A list field's input shares a one-cell grid with a hidden copy of the text it is sized
-	to (`nk-input-sizer`, carrying the input's own class so its font, padding and border
-	match): the cell takes that text's real width, in any browser and language, and the
-	input fills the cell. The sizer keeps its width but not its height. The selectors
+	to (`nk-input-sizer`): the cell takes that text's real width, in any browser and language,
+	and the input fills the cell, or is wider where the theme gives it a width of its own.
+	The padding of the sizer stands for that of the input, which is the theme's. The sizer keeps its width but not its height. The selectors
 	outweigh the core's `.tc-edit-add-tag .tc-add-tag-name input { width: 50% }` and a
 	table's own layout of the picker, whatever the order of the stylesheets.
 */
@@ -87,24 +91,8 @@ type: text/vnd.tiddlywiki
 	vertical-align: middle;
 }
 
-/*
-	The theme pads and borders only an `input.tc-edit-texteditor`: both get the same
-	horizontal padding and border here, so the sizer measures what the input needs.
-*/
 .nk-list-field .tc-edit-add-tag .tc-add-tag-name > * {
 	grid-area: 1 / 1;
-}
-
-.nk-list-field .tc-edit-add-tag .tc-add-tag-name input,
-.nk-list-field .tc-edit-add-tag .nk-input-sizer {
-	padding-left: 3px;
-	padding-right: 3px;
-	border-left: 1px solid;
-	border-right: 1px solid;
-}
-
-.nk-list-field .tc-edit-add-tag .tc-add-tag-name input {
-	border-color: <<colour tiddler-editor-border>>;
 }
 
 /* `width: 0` so the input's own default width (about twenty characters) does not size the cell; `min-width` then fills it. */
@@ -118,12 +106,11 @@ type: text/vnd.tiddlywiki
 .nk-list-field .tc-edit-add-tag .nk-input-sizer {
 	display: block;
 	visibility: hidden;
-	border-color: transparent;
 	height: 0;
-	padding-top: 0;
-	padding-bottom: 0;
-	border-top-width: 0;
-	border-bottom-width: 0;
+	margin: 0;
+	padding: 0 10px;
+	border: 0;
+	font-family: {{$:/themes/tiddlywiki/vanilla/settings/editorfontfamily}};
 	overflow: hidden;
 	white-space: pre;
 	box-sizing: border-box;
@@ -152,7 +139,8 @@ type: text/vnd.tiddlywiki
 	should go.
 */
 .nk-list-field.nk-stale {
-	border: 3px solid <<colour alert-highlight>>;
-	border-color: color-mix(in srgb, <<colour alert-highlight>> 45%, transparent);
+	border: 2px solid <<colour alert-highlight>>;
+	border-color: var(--tpc-nk-danger-line, <<colour alert-highlight>>);
+	border-radius: var(--nk-radius-button, 0);
 	padding: 0 4px;
 }

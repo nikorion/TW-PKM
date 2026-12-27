@@ -243,9 +243,16 @@ type: text/vnd.tiddlywiki
 
 	Where a tag falls back to the palette's `tag-background`, a value falls back to a
 	colour of its own field (`$:/config/nikorion/pkm/<field>/Colour`; its
-	optional `dark` field replaces the text under a palette whose `color-scheme` is
-	`dark`), so pills of different fields stay told apart. `+[trim[]]` is not optional:
-	the colour tiddler's text ends with a newline, which `contrastcolour` cannot parse.
+	optional `dark` field replaces the text under a dark palette), so pills of different
+	fields stay told apart. `+[trim[]]` is not optional: the colour tiddler's text ends
+	with a newline, which `contrastcolour` cannot parse.
+
+	The colours of the palette are rendered (`$wikify`), not read with `getindex` as the
+	core does: an entry can refer to another (`<<colour …>>`) or follow the light or dark
+	mode of the system, and its bare text is no colour — every pill then got the same
+	text, whatever its background. A palette is dark when its background calls for white
+	text: its `color-scheme` does not say, for one that follows the system (`light dark`).
+	All in one `$wikify`, to spare a table two more per pill.
 
 	Unlike a tag pill, a value whose tiddler has a `caption` shows that caption (wikitext,
 	rendered as the core renders it in a tab, so it can be translated), the value itself
@@ -261,15 +268,17 @@ type: text/vnd.tiddlywiki
 -->
 \procedure pkm-pill(field,value,tooltip:"yes")
 \whitespace trim
-<$let palette={{$:/palette}}
-	fallbackTiddler={{{ [[$:/config/nikorion/pkm/]addsuffix<field>addsuffix[/Colour]] }}}
-	fallbackColour={{{ [{$:/palette}get[color-scheme]match[dark]then<fallbackTiddler>get[dark]] :else[<fallbackTiddler>get[text]] +[trim[]] }}}
+<$wikify name="paletteColours" text="<<colour foreground>>|<<colour background>>|<<colour tag-background>>" mode="inline">
+<$let colourA={{{ [<paletteColours>split[|]nth[1]trim[]] }}}
+	colourB={{{ [<paletteColours>split[|]nth[2]trim[]] }}}
+	fallbackTarget={{{ [<paletteColours>split[|]nth[3]trim[]] }}}
+>
+<$wikify name="paletteInk" text="""<$macrocall $name="contrastcolour" target=<<colourB>> fallbackTarget="white" colourA="black" colourB="white"/>""" mode="inline">
+<$let fallbackTiddler={{{ [[$:/config/nikorion/pkm/]addsuffix<field>addsuffix[/Colour]] }}}
+	fallbackColour={{{ [<paletteInk>match[white]then<fallbackTiddler>get[dark]] :else[<fallbackTiddler>get[text]] +[trim[]] }}}
 >
 <$let colour={{{ [<value>] :cascade[all[shadows+tiddlers]tag[$:/tags/TiddlerColourFilter]!is[draft]get[text]] :and[!match[]] :else[<fallbackColour>] }}}
 	icon={{{ [<value>] :cascade[all[shadows+tiddlers]tag[$:/tags/TiddlerIconFilter]!is[draft]get[text]] }}}
-	colourA={{{ [<palette>getindex[foreground]] }}}
-	colourB={{{ [<palette>getindex[background]] }}}
-	fallbackTarget={{{ [<palette>getindex[tag-background]] }}}
 >
 <$wikify name="foregroundColor" text="""<$macrocall $name="contrastcolour" target=<<colour>> fallbackTarget=<<fallbackTarget>> colourA=<<colourA>> colourB=<<colourB>>/>""">
 <$let backgroundColor=<<colour>>
@@ -295,4 +304,7 @@ type: text/vnd.tiddlywiki
 </$wikify>
 </$let>
 </$let>
+</$wikify>
+</$let>
+</$wikify>
 \end

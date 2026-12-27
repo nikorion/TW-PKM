@@ -24,10 +24,10 @@ Fields/sources/Placeholder: source or address
 Fields/sources/Dropdown/Hint: Pick an existing source
 Fields/sources/Dropdown/Empty: No source used yet
 Fields/sources/Remove/Hint: Remove this source
-Fields/url/Placeholder: address of the work (https://…)
-Fields/url/Dropdown/Hint: Pick an existing address
-Fields/url/Dropdown/Empty: No address used yet
-Fields/url/Stale/NoRole/Hint: Field reserved for sources — give the tiddler the Source role or clear the field
+Fields/source-url/Placeholder: address of the work (https://…)
+Fields/source-url/Dropdown/Hint: Pick an existing address
+Fields/source-url/Dropdown/Empty: No address used yet
+Fields/source-url/Stale/NoRole/Hint: Field reserved for sources — give the tiddler the Source role or clear the field
 Fields/disciplines/Placeholder: discipline
 Fields/disciplines/Dropdown/Hint: Pick an existing discipline
 Fields/disciplines/Dropdown/Empty: No discipline used yet

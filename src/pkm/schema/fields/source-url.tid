@@ -1,0 +1,11 @@
+title: $:/plugins/nikorion/pkm/schema/fields/source-url
+tags: $:/tags/nikorion/pkm/Field
+kind: value
+applies-filter: [<currentTiddler>get[role]match[source]]
+type: text/vnd.tiddlywiki
+
+The web address of the work a `source` tiddler describes. One free value.
+
+Not named `url`: the core keeps the address of a plugin library in a field of that name, and any plugin may use it for its own ends. Such a field would be taken for this one, and flagged as one to clear.
+
+When `applies-filter` changes, change `Field/source-url/Applies` and `Fields/source-url/Stale/NoRole/Hint` in each language.

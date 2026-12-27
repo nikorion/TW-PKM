@@ -16,9 +16,9 @@ Field/equipment/Label: Equipment mobilised
 Field/equipment/Description: The physical equipment it mobilises: devices, instruments, tools (laptop, soldering iron…).
 Field/sources/Label: Sources
 Field/sources/Description: Where the knowledge comes from: the works it draws on, each by the title of its source tiddler or by its web address.
-Field/url/Label: Web address
-Field/url/Description: The web address of the work the tiddler describes.
-Field/url/Applies: sources
+Field/source-url/Label: Web address
+Field/source-url/Description: The web address of the work the tiddler describes.
+Field/source-url/Applies: sources
 Field/role/Label: Role
 Field/role/Description: What the tiddler is for: its function in the wiki — a way in, knowledge, a procedure, something to reuse, a register, tracking, a project or a tool.
 Field/maturity/Label: Maturity

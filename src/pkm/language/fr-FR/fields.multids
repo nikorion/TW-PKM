@@ -16,9 +16,9 @@ Field/equipment/Label: Matériel mobilisé
 Field/equipment/Description: Le matériel physique qu’il mobilise : appareils, instruments, outils (ordinateur portable, fer à souder…).
 Field/sources/Label: Sources
 Field/sources/Description: D’où vient le savoir : les œuvres sur lesquelles il s’appuie, chacune par le titre de son tiddler source ou par son adresse web.
-Field/url/Label: Adresse web
-Field/url/Description: L’adresse web de l’œuvre que décrit le tiddler.
-Field/url/Applies: sources
+Field/source-url/Label: Adresse web
+Field/source-url/Description: L’adresse web de l’œuvre que décrit le tiddler.
+Field/source-url/Applies: sources
 Field/role/Label: Rôle
 Field/role/Description: Ce à quoi sert le tiddler : sa fonction dans le wiki — une porte d’entrée, du savoir, une procédure, de quoi réutiliser, un registre, du suivi, un projet ou un outil.
 Field/maturity/Label: Maturité

@@ -7,6 +7,11 @@ tags: $:/tags/Global
 	as the core Type control, except that the input writes straight into the field
 	instead of feeding a list. The state tiddlers are qualified: whoever places several
 	of them for the same field (a table, one per row) sets a distinct `transclusion`.
+
+	The markup carries the classes of the core Type control (`tc-edit-type-selector-wrapper`,
+	`tc-type-selector` around the input and its arrow, side by side), so a theme that dresses
+	that control dresses this one too. Not those of the field name input
+	(`tc-edit-field-add-name-wrapper`): the core sends the focus to the first element of that class.
 -->
 
 \procedure nk-clear-single-state()
@@ -45,7 +50,8 @@ tags: $:/tags/Global
 <$qualify name="fieldSelection" title=<<selectionPath>>>
 <$qualify name="fieldRefresh" title=<<refreshPath>>>
 <$qualify name="fieldPopup" title=<<popupPath>>>
-<span class="nk-single-control" style=<<inputWidth>> role="group" aria-label=<<ariaLabel>>>
+<span class="tc-edit-type-selector-wrapper nk-single-control" style=<<inputWidth>> role="group" aria-label=<<ariaLabel>>>
+<span class="tc-type-selector">
 <$transclude $variable="keyboard-driven-input"
 	tiddler=<<currentTiddler>> field=<<field>> storeTitle=<<fieldInput>>
 	refreshTitle=<<fieldRefresh>> selectionStateTitle=<<fieldSelection>>
@@ -56,9 +62,10 @@ tags: $:/tags/Global
 	firstSearchFilterField="value-search-filter"
 	inputCancelActions=<<nk-cancel-single-actions>>
 />
-<$button popup=<<fieldPopup>> class="tc-btn-invisible tc-btn-dropdown" tooltip=<<dropdownHint>> aria-label=<<dropdownHint>>>
+<$button popup=<<fieldPopup>> class="tc-btn-invisible tc-btn-dropdown tc-small-gap" tooltip=<<dropdownHint>> aria-label=<<dropdownHint>>>
 {{$:/core/images/down-arrow}}
 </$button>
+</span>
 <div class="tc-block-dropdown-wrapper">
 <$reveal state=<<fieldPopup>> type="nomatch" text="" default="">
 <$let userInput={{{ [<fieldInput>get[text]] }}}>

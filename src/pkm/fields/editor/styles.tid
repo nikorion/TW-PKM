@@ -77,8 +77,8 @@ type: text/vnd.tiddlywiki
 	Every line of the type row below its first one (Role) spans the whole row and alternates
 	its background like the field rows of the core editor below (odd / even colours, in
 	order of appearance). Role, the first line, stays plain like the Type control above.
-	Vertical padding is larger than the core's 4px; a red frame (3px, drawn inwards)
-	takes 3px of it so the content does not move when it appears, and the frame lands
+	Vertical padding is larger than the core's 4px; a red frame (2px, drawn inwards)
+	takes 2px of it so the content does not move when it appears, and the frame lands
 	on the edge of the band.
 */
 .nk-type-extras > .nk-edit-field:nth-child(n+2) {
@@ -93,7 +93,7 @@ type: text/vnd.tiddlywiki
 }
 
 .nk-type-extras > .nk-edit-field.nk-stale:nth-child(n+2) {
-	padding: 3px 1px;
+	padding: 4px 2px;
 }
 
 .nk-edit-field > em {
@@ -111,18 +111,23 @@ type: text/vnd.tiddlywiki
 	max-width: 18em;
 }
 
+/* The browser writes in black where the theme says nothing, unreadable with a dark palette. */
+.nk-edit-select,
+.nk-edit-date {
+	color: <<colour foreground>>;
+}
+
 /*
 	While the blank first option is the selected one, the select reads as a
-	placeholder rather than as a value — and reads like the ones in the tools and
-	tags inputs, which the browser draws itself: the text colour of the control,
-	faded. `color-mix` reproduces that fade on the palette's own foreground, so the
-	two match in every palette; `muted-foreground` stays as the value a browser
-	without `color-mix` keeps. `:has()` is a progressive nicety: without it the hint
+	placeholder rather than as a value — and reads like the ones in the inputs beside
+	it: the muted text of the nikorion palettes, whose themes draw them so; with another
+	palette, the text colour of the control, faded as the browser does (`muted-foreground`
+	alone is too pale in Vanilla, and stays for a browser without `color-mix`). `:has()` is a progressive nicety: without it the hint
 	simply shows in the normal text colour.
 */
 .nk-edit-select:has(option[value=""]:checked) {
 	color: <<colour muted-foreground>>;
-	color: color-mix(in srgb, <<colour foreground>> 54%, transparent);
+	color: var(--tpc-nk-tx-muted, color-mix(in srgb, <<colour foreground>> 70%, transparent));
 }
 
 .nk-edit-select option {
@@ -142,13 +147,11 @@ type: text/vnd.tiddlywiki
 
 .nk-delete-field {
 	flex: 0 0 auto;
-	padding: 0 2px;
 }
 
-/* After radios or checkboxes the clear button is set well apart from the last choice. */
-.nk-edit-field:has(.nk-radio-group) > .nk-delete-field,
-.nk-checkbox-field > .nk-delete-field {
-	margin-inline-start: 24px;
+/* After radios or checkboxes the clear button is set well apart from the last choice (the gap between checkboxes already does it). */
+.nk-edit-field:has(.nk-radio-group) > .nk-delete-field {
+	margin-inline-start: 16px;
 }
 
 /* After a dropdown a smaller gap is enough. */
@@ -162,7 +165,7 @@ type: text/vnd.tiddlywiki
 }
 
 /* Due, Last checked: the browser's own date input, as wide as a date. */
-.nk-edit-date {
+.nk-edit-field .nk-edit-date {
 	width: auto;
 }
 
@@ -178,8 +181,9 @@ type: text/vnd.tiddlywiki
 	should go.
 */
 .nk-edit-field.nk-stale {
-	border: 3px solid <<colour alert-highlight>>;
-	border-color: color-mix(in srgb, <<colour alert-highlight>> 45%, transparent);
+	border: 2px solid <<colour alert-highlight>>;
+	border-color: var(--tpc-nk-danger-line, <<colour alert-highlight>>);
+	border-radius: var(--nk-radius-button, 0);
 	padding: 0 4px;
 }
 
@@ -189,7 +193,7 @@ type: text/vnd.tiddlywiki
 */
 .nk-checkbox-field {
 	flex-wrap: wrap;
-	gap: 4px 12px;
+	gap: 4px 16px;
 }
 
 .nk-checkbox-field .nk-check {

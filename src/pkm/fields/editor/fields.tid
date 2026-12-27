@@ -16,6 +16,9 @@ tags: $:/tags/Global
 	  date         the browser's date input
 
 	The rows these fields sit in are the sections of editor/EditTemplate.
+
+	A labelled field carries `tc-type-selector`, the class of the core Type control, so that
+	its delete button is the one a theme draws there.
 -->
 
 <!-- Row layout: which fields a row shows, in order (`$:/config/nikorion/pkm/row/<row>`). -->
@@ -73,7 +76,7 @@ tags: $:/tags/Global
 <%if [<kind>match[list]] %>
 <$transclude $variable="nk-list-input" field=<<field>> stale=<<stale>> staleHint=<<staleHint>> sizerText={{{ [function[nk-list-longest-placeholder]] }}}/>
 <%elseif [<kind>match[vocab]] [<kind>match[vocab-list]] [<kind>match[value]] [<kind>match[date]] %>
-<span class={{{ [[nk-edit-field]] [<kind>match[vocab-list]then[nk-checkbox-field]] [<kind>match[value]then[nk-edit-field-single]] [<stale>match[yes]then[nk-stale]] +[join[ ]] }}} title=<<staleHint>>>
+<span class={{{ [[tc-type-selector]] [[nk-edit-field]] [<kind>match[vocab-list]then[nk-checkbox-field]] [<kind>match[value]then[nk-edit-field-single]] [<stale>match[yes]then[nk-stale]] +[join[ ]] }}} title=<<staleHint>>>
 <<nk-field-label field=<<field>> stale=<<stale>> >>
 <%if [<kind>match[vocab]] :filter[[$:/config/nikorion/pkm/control/]addsuffix<field>get[text]match[radio]] %>
 <<nk-vocab-radios field=<<field>> stale=<<stale>> >>

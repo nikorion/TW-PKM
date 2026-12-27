@@ -25,7 +25,7 @@ Les ''tâches'' sont les tiddlers dont le rôle est `task` (ou `tasklist`, `rout
 [role[task]!status[done]!status[dropped]sort[due]]
 ```
 
-''D’où ça vient'' : `sources` liste les œuvres sur lesquelles s’appuie un tiddler, par leur titre quand l’œuvre a son propre tiddler (rôle `source`, dont `url` donne l’adresse), sinon par leur adresse web. `reviewed` dit quand le contenu a été vérifié pour la dernière fois. Les tiddlers qui citent une source, puis ceux à revérifier en premier :
+''D’où ça vient'' : `sources` liste les œuvres sur lesquelles s’appuie un tiddler, par leur titre quand l’œuvre a son propre tiddler (rôle `source`, dont `source-url` donne l’adresse), sinon par leur adresse web. `reviewed` dit quand le contenu a été vérifié pour la dernière fois. Les tiddlers qui citent une source, puis ceux à revérifier en premier :
 
 ```
 [contains:sources[Titre de la source]]

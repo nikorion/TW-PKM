@@ -25,7 +25,7 @@ The //Fields// tab of this plugin lists the same fields followed by every value 
 [role[task]!status[done]!status[dropped]sort[due]]
 ```
 
-''Where it comes from'': `sources` lists the works a tiddler draws on, by title when the work has a tiddler of its own (role `source`, whose `url` gives the address), else by web address. `reviewed` says when the content was last checked. The tiddlers citing a source, then those to check again first:
+''Where it comes from'': `sources` lists the works a tiddler draws on, by title when the work has a tiddler of its own (role `source`, whose `source-url` gives the address), else by web address. `reviewed` says when the content was last checked. The tiddlers citing a source, then those to check again first:
 
 ```
 [contains:sources[Title of the source]]
