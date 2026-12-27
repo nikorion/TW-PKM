@@ -35,7 +35,7 @@ Le plugin a deux parties, chacune dans son dossier sous `src/pkm/`. `schema/` d�
 
 | Chemin (sous `src/pkm/schema/`) | Rôle |
 |---|---|
-| `fields/<field>.tid` | une définition par champ, taguée `$:/tags/nikorion/pkm/Field` : `kind`, et pour un vocabulaire `list`, `groups`/`group-<slug>`, `blank-value`, `tone-<tone>` ; `applies-filter` quand le champ ne s'applique pas à tous les tiddlers |
+| `fields/<field>.tid` | une définition par champ, taguée `$:/tags/nikorion/pkm/Field` : `kind`, et pour un vocabulaire `list`, `groups`/`group-<slug>`, `blank-value`, `tone-<tone>` ; `applies-filter` quand le champ ne s'applique pas à tous les tiddlers ; `deadline: yes` pour une date à tenir |
 | `tags/Field.tid` | le tag, dont la `list` donne l'ordre canonique des champs |
 | `icons.multids` | un emoji par `<champ>/<valeur>` |
 | `colours/<field>.tid` | couleur de repli des pastilles d'un champ `list` (`$:/config/nikorion/pkm/<field>/Colour` ; texte : palette claire, champ `dark` : palette sombre) |
@@ -87,6 +87,7 @@ Cette partie est en trois couches. `controls/` dessine et écrit la valeur d'un 
 - **Seul le slug est stocké.** Icônes et libellés sont résolus au rendu, dans la langue du wiki, avec repli sur en-GB, puis sur le slug lui-même.
 - **Valeur vide.** Le `blank-value` d'un vocabulaire représente le champ vide et n'est jamais stocké ; les contrôles l'affichent tant que le champ est vide et vident le champ quand on le choisit.
 - **Applicabilité.** `applies-filter` (évalué avec `currentTiddler`) dit où un champ a un sens. L'éditeur masque le champ ailleurs — sauf s'il porte une valeur, qu'il continue d'afficher, encadrée de rouge.
+- **Échéances.** Un champ `date` est une simple date, sauf si sa définition dit `deadline: yes` : les tableaux la grisent alors une fois passée. `due` est une échéance, `reviewed` non.
 - **Tons.** Une valeur de vocabulaire peut porter un ton (`tone-success: done` liste les valeurs au ton `success`). Il dit comment se lit un tiddler qui la porte — fait, écarté —, jamais comment le dessiner ; `pkm-tones` donne les tons d'un tiddler, à partir des seuls champs à vocabulaire qui s'appliquent à lui. Les tableaux traduisent un ton en classe de ligne `nk-dyntable-row-<tone>`. Tons utilisés : `success`, `danger`.
 - **Les fonctions non résolues échouent en silence.** Le code qui appelle l'API doit vérifier que le schéma définit un champ (`[[$:/plugins/nikorion/pkm/schema/fields/<field>]get[kind]]`) avant d'appeler une fonction `pkm-*` dessus : une fonction indéfinie appelée via `function` renvoie tous les tiddlers du wiki.
 

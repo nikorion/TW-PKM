@@ -1,0 +1,9 @@
+title: $:/plugins/nikorion/pkm/schema/fields/reviewed
+tags: $:/tags/nikorion/pkm/Field
+kind: date
+applies-filter: [<currentTiddler>!role[log]!role[decision]!role[task]!role[tasklist]]
+type: text/vnd.tiddlywiki
+
+The date the accuracy of the tiddler was last checked, stored as `YYYY-MM-DD`. Not `modified`, which any edit moves: a typo corrected today says nothing of whether the content still holds. The tiddlers least recently checked come first with `[has[reviewed]sort[reviewed]]`; those never checked are `[!has[reviewed]]`.
+
+`applies-filter`: same roles as `maturity`.

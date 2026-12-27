@@ -9,8 +9,8 @@ type: text/vnd.tiddlywiki
 /*
 	The added controls form rows of their own, each placed relative to the core row
 	it neighbours: Project, Epistemology, Closed regime, Deviation and Disciplines share
-	the row right above the tags box (`list-before`), Technology and Equipment the row right after it
-	(`list-after`), Role, Maturity, Lifecycle, Needs and Status the one under the
+	the row right above the tags box (`list-before`), Technology, Equipment, Sources and Web address the row right
+	after it (`list-after`), Role, Maturity, Lifecycle, Needs, Last checked, Status, Priority and Due the one under the
 	type control. Placement is the `list-before`/`list-after`
 	of each section — the stylesheet only lays out what is inside a row, so nothing
 	here depends on the form's nesting and no core tiddler is overridden.
@@ -161,7 +161,7 @@ type: text/vnd.tiddlywiki
 	margin-inline-start: 6px;
 }
 
-/* Due: the browser's own date input, as wide as a date. */
+/* Due, Last checked: the browser's own date input, as wide as a date. */
 .nk-edit-date {
 	width: auto;
 }

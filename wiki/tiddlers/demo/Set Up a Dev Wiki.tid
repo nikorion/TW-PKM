@@ -9,6 +9,7 @@ modifier: nikorion
 needs: verify
 project: PKM
 role: guide
+sources: https://tiddlywiki.com
 tags: [[PKM Demo]]
 technology: TiddlyWiki [[Node.js]] pnpm
 title: Set Up a Dev Wiki

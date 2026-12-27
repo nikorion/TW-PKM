@@ -18,7 +18,7 @@ type: text/vnd.tiddlywiki
 	  vocab        icon + label                  nk-vocab-select, "Select..." clearing the field
 	  vocab-list   icons + labels                nk-vocab-checkboxes
 	  list         pills, like tags              nk-list-input
-	  date         the date, past ones greyed    nk-date-input
+	  date         the date, overdue ones greyed   nk-date-input
 	  value        raw text, on one line         nk-value-input
 
 	A control writes the field of `currentTiddler`: each edit procedure sets it to
@@ -104,7 +104,7 @@ type: text/vnd.tiddlywiki
 <%if [<actual>!match[]] %><span title=<<actual>>><$text text={{{ [<day>format:date<fmt>] }}}/></span><%else%><$text text={{{ [<day>format:date<fmt>] }}}/><%endif%>
 \end nk-pkm-date-text
 
-<!-- date: `YYYY-MM-DD` shown in the table's date format; a past date is greyed. -->
+<!-- date: `YYYY-MM-DD` shown in the table's date format; a past deadline (`pkm-field-is-deadline`) is greyed. -->
 \procedure nk-pkm-date-cell()
 <$let date-format=<<dyntable-lingo-text "Tables/Format/Date">>
 	fmt=`[UTC]$(date-format)$`
@@ -112,7 +112,7 @@ type: text/vnd.tiddlywiki
 	today=<<now YYYY0MM0DD>>
 	actual={{{ [function[nk-pkm-fresh]] :then[<currentRecord>get<currentColumn>] :map[function[pkm-actual-value],<currentTiddler>] }}}
 >
-<%if [<day>regexp[^\d{8}$]compare:integer:lt<today>] %>
+<%if [<day>regexp[^\d{8}$]compare:integer:lt<today>] :filter[function[pkm-field-is-deadline],<currentColumn>] %>
 <span class="nk-dyntable-overdue"><<nk-pkm-date-text>></span>
 <%elseif [<day>regexp[^\d{8}$]] %>
 <<nk-pkm-date-text>>

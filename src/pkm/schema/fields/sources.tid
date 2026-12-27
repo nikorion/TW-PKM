@@ -1,0 +1,6 @@
+title: $:/plugins/nikorion/pkm/schema/fields/sources
+tags: $:/tags/nikorion/pkm/Field
+kind: list
+type: text/vnd.tiddlywiki
+
+A list of free values, like the tags: titles of tiddlers whose role is `source`, or web addresses for a work that has no tiddler of its own. Says where the knowledge comes from, when `epistemology`, `regime` and `deviation` say how it is validated. Fallback colour of its pills: `$:/config/nikorion/pkm/sources/Colour`.

@@ -35,7 +35,7 @@ The plugin has two parts, each in its own folder under `src/pkm/`. `schema/` def
 
 | Path (under `src/pkm/schema/`) | Role |
 |---|---|
-| `fields/<field>.tid` | one definition per field, tagged `$:/tags/nikorion/pkm/Field`: `kind`, and for a vocabulary `list`, `groups`/`group-<slug>`, `blank-value`, `tone-<tone>`; `applies-filter` when the field does not apply to every tiddler |
+| `fields/<field>.tid` | one definition per field, tagged `$:/tags/nikorion/pkm/Field`: `kind`, and for a vocabulary `list`, `groups`/`group-<slug>`, `blank-value`, `tone-<tone>`; `applies-filter` when the field does not apply to every tiddler; `deadline: yes` for a date to be met |
 | `tags/Field.tid` | the tag, whose `list` gives the canonical order of the fields |
 | `icons.multids` | one emoji per `<field>/<value>` |
 | `colours/<field>.tid` | fallback pill colour of a `list` field (`$:/config/nikorion/pkm/<field>/Colour`; text: light palette, `dark` field: dark palette) |
@@ -87,6 +87,7 @@ This part is in three layers. `controls/` draws and writes a field's value; `edi
 - **Only the slug is stored.** Icons and labels are resolved at render time, in the wiki's language, falling back to en-GB, then to the slug itself.
 - **Blank value.** A vocabulary's `blank-value` stands for the empty field and is never stored; the controls show it while the field is empty and clear the field when it is chosen.
 - **Applicability.** `applies-filter` (evaluated with `currentTiddler`) says where a field means something. The editor hides the field elsewhere — unless it holds a value, which it keeps showing, framed in red.
+- **Deadlines.** A `date` field is a plain date unless its definition says `deadline: yes`: the tables then grey it once past. `due` is a deadline, `reviewed` is not.
 - **Tones.** A vocabulary value may carry a tone (`tone-success: done` lists the values with the `success` tone). It says how a tiddler holding it reads — done, set aside — never how to draw it; `pkm-tones` gives a tiddler's tones, from the vocabulary fields that apply to it only. The tables map a tone to a row class `nk-dyntable-row-<tone>`. Tones in use: `success`, `danger`.
 - **Unresolved functions fail silently.** Code calling the API must check that the schema defines a field (`[[$:/plugins/nikorion/pkm/schema/fields/<field>]get[kind]]`) before calling any `pkm-*` function on it: an undefined function called through `function` returns every tiddler of the wiki.
 

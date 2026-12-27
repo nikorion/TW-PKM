@@ -20,6 +20,14 @@ Fields/equipment/Placeholder: matériel mobilisé
 Fields/equipment/Dropdown/Hint: Choisir un matériel existant
 Fields/equipment/Dropdown/Empty: Aucun matériel utilisé pour l’instant
 Fields/equipment/Remove/Hint: Retirer ce matériel
+Fields/sources/Placeholder: source ou adresse
+Fields/sources/Dropdown/Hint: Choisir une source existante
+Fields/sources/Dropdown/Empty: Aucune source utilisée pour l’instant
+Fields/sources/Remove/Hint: Retirer cette source
+Fields/url/Placeholder: adresse de l’œuvre (https://…)
+Fields/url/Dropdown/Hint: Choisir une adresse existante
+Fields/url/Dropdown/Empty: Aucune adresse utilisée pour l’instant
+Fields/url/Stale/NoRole/Hint: Champ réservé aux sources — donnez le rôle Source au tiddler ou videz le champ
 Fields/disciplines/Placeholder: discipline
 Fields/disciplines/Dropdown/Hint: Choisir une discipline existante
 Fields/disciplines/Dropdown/Empty: Aucune discipline utilisée pour l’instant

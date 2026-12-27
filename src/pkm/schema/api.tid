@@ -60,6 +60,11 @@ type: text/vnd.tiddlywiki
 +[get[text]] +[limit[1]]
 \end
 
+<!-- `yes` for a date to be met (`due`), overdue once past; nothing for any other field. -->
+\function pkm-field-is-deadline(field)
+[[$:/plugins/nikorion/pkm/schema/fields/]addsuffix<field>get[deadline]match[yes]]
+\end
+
 <!--
 	The filter deciding which tiddlers the field applies to, as a string, to evaluate
 	with `currentTiddler` set to the tiddler at hand. Empty means every tiddler:

@@ -14,6 +14,11 @@ Field/technology/Label: Technology mobilised
 Field/technology/Description: The technologies the tiddler mobilises: software, languages, platforms, techniques (TiddlyWiki, Node.js…).
 Field/equipment/Label: Equipment mobilised
 Field/equipment/Description: The physical equipment it mobilises: devices, instruments, tools (laptop, soldering iron…).
+Field/sources/Label: Sources
+Field/sources/Description: Where the knowledge comes from: the works it draws on, each by the title of its source tiddler or by its web address.
+Field/url/Label: Web address
+Field/url/Description: The web address of the work the tiddler describes.
+Field/url/Applies: sources
 Field/role/Label: Role
 Field/role/Description: What the tiddler is for: its function in the wiki — a way in, knowledge, a procedure, something to reuse, a register, tracking, a project or a tool.
 Field/maturity/Label: Maturity
@@ -24,6 +29,9 @@ Field/lifecycle/Description: Whether the tiddler is still in circulation. Indepe
 Field/needs/Label: Needs
 Field/needs/Description: The work the tiddler is waiting on.
 Field/needs/Applies: every role but registers and tasks
+Field/reviewed/Label: Last checked
+Field/reviewed/Description: The date the accuracy of the tiddler was last checked. Unlike the modification date, it does not move when a typo is corrected.
+Field/reviewed/Applies: every role but registers and tasks
 Field/status/Label: Status
 Field/status/Description: How far along a piece of work is.
 Field/status/Applies: tasks, task lists and routines, or no role
