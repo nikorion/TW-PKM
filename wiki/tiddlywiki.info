@@ -14,6 +14,7 @@
     "nikorion/fonts",
     "nikorion/layout",
     "nikorion/detect-language",
+    "nikorion/editor",
     "nikorion/dev-lingo"
   ],
   "themes": [
@@ -68,7 +69,7 @@
       "text/plain",
       "",
       "publishFilter",
-      "-[[$:/themes/nikorion/folio]] -[[$:/plugins/nikorion/palettes]] -[[$:/plugins/nikorion/fonts]] -[[$:/plugins/nikorion/layout]] -[[$:/config/SyncFilter]] -[[$:/config/FileSystemPaths]] -[[$:/config/OriginalTiddlerPaths]] -[[$:/plugins/kookma/commander]] -[[$:/plugins/oeyoews/tiddlywiki-codemirror-6]] -[[$:/plugins/wikilabs/link-to-tabs]] -[[$:/plugins/wikilabs/link-to-tabs/config]]",
+      "-[[$:/themes/nikorion/folio]] -[[$:/plugins/nikorion/palettes]] -[[$:/plugins/nikorion/fonts]] -[[$:/plugins/nikorion/layout]] -[[$:/config/SyncFilter]] -[[$:/config/FileSystemPaths]] -[[$:/config/OriginalTiddlerPaths]] -[[$:/plugins/kookma/commander]] -[[$:/plugins/wikilabs/link-to-tabs]] -[[$:/plugins/wikilabs/link-to-tabs/config]]",
       "--render",
       "$:/core/templates/tiddlywiki5.js",
       "[[tiddlywikicore-]addsuffix<version>addsuffix[.js]]",
