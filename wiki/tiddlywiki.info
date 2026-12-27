@@ -9,6 +9,8 @@
     "nikorion/hover-tilt",
     "tiddlywiki/highlight",
     "tiddlywiki/katex",
+    "nikorion/font-awesome",
+    "nikorion/highlight-languages",
     "nikorion/folio",
     "nikorion/palettes",
     "nikorion/fonts",
