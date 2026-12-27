@@ -41,10 +41,15 @@ type: text/vnd.tiddlywiki
 	editor (`pkm-is-stale`, `nk-stale-hint`): class `nk-pkm-stale`, the reason as its tooltip.
 	As in the editor, the values inside it then have no tooltip of their own, which would hide
 	the reason: `nk-pkm-fresh` is `fresh` only in a cell that is not flagged.
+
+	`nk-pkm-flag` is that reason. In view mode, each body template puts its value in a variable of the
+	same name around the cell: worked out three times per cell, it slowed every refresh of a table. Not in
+	edit mode: a variable that changes makes again all it holds, and the flag comes and goes as the field
+	is typed in or emptied, which would take the cursor away.
 -->
-\function nk-pkm-stale-class() [function[nk-flag-hint],<currentColumn>,<currentRecord>then[nk-pkm-stale]]
-\function nk-pkm-stale-hint() [function[nk-flag-hint],<currentColumn>,<currentRecord>]
-\function nk-pkm-fresh() [function[nk-flag-hint],<currentColumn>,<currentRecord>else[fresh]match[fresh]]
+\function nk-pkm-flag() [function[nk-flag-hint],<currentColumn>,<currentRecord>]
+\function nk-pkm-stale-class() [<nk-pkm-flag>!is[blank]then[nk-pkm-stale]]
+\function nk-pkm-fresh() [<nk-pkm-flag>is[blank]then[fresh]]
 
 <!-- vocab / vocab-list: icon + label of each stored value, the tooltip above; `join` between two values. -->
 \procedure nk-pkm-vocab-cell(join:", ")

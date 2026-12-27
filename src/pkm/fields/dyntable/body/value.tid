@@ -5,12 +5,16 @@ type: text/vnd.tiddlywiki
 
 <!-- Any field of the pkm schema whose kind is `value` (project…): Dynamic Table's own view cell, the value kept on one line; in edit mode the editor's control (see dyntable/procedures). -->
 
-<td class={{{ [[nk-pkm-nowrap]] [function[nk-pkm-stale-class]] +[join[ ]] }}} title={{{ [function[nk-pkm-stale-hint]] }}}>
 <%if [<tempTableEdit>is[missing]] :or[<tempTableEdit>getindex[mode]!match[edit]] %>
-	<<show-cell>>
-<%elseif [<tempTableSort>getindex[sortIndex]match<currentColumn>] %><!-- the column the table is sorted on stays locked -->
+<$let nk-pkm-flag=<<nk-pkm-flag>>>
+<td class={{{ [[nk-pkm-nowrap]] [function[nk-pkm-stale-class]] +[join[ ]] }}} title=<<nk-pkm-flag>>><<show-cell>></td>
+</$let>
+<%else%>
+<td class={{{ [[nk-pkm-nowrap]] [function[nk-pkm-stale-class]] +[join[ ]] }}} title=<<nk-pkm-flag>>>
+<%if [<tempTableSort>getindex[sortIndex]match<currentColumn>] %><!-- the column the table is sorted on stays locked -->
 	<<show-cell-locked>>
 <%else%>
 	<<nk-pkm-value-edit>>
 <%endif%>
 </td>
+<%endif%>
