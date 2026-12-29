@@ -11,7 +11,7 @@ type: text/vnd.tiddlywiki
 
 <<dev-lingo "Demo/TableBody">>
 
-<<dyntable filter:"[tag[PKM Demo]]" fields:"title nk-size role maturity lifecycle needs reviewed status priority due project epistemology regime deviation disciplines technology equipment sources source-url" stateTiddler:"Demo/demo" footer:"sum" class="thead-dark table-tight table-rounded-3 table-sides table-center text-center">>
+<<dyntable filter:"[tag[PKM Demo]]" fields:"title nk-size role maturity lifecycle needs reviewed status priority due project epistemology regime deviation disciplines technology equipment sources source-url" stateTiddler:"Demo/demo" footer:"sum" class="thead-strong table-tight table-rounded-3 table-sides table-center text-center">>
 
 <<dev-lingo "Demo/EditorHeading" mode="block">>
 
