@@ -114,6 +114,14 @@ tags: $:/tags/Global
 \end
 
 <!--
+	The reason of a red frame, written under the control rather than in a tooltip, which a touch
+	screen cannot show. `stale` and `staleHint`: the parameters of the control around it.
+-->
+\procedure nk-stale-reason()
+<%if [<stale>match[yes]] %><span class="nk-stale-reason"><$text text=<<staleHint>>/></span><%endif%>
+\end
+
+<!--
 	A free value as the suggestion menus show it: the `caption` of its tiddler when it has one
 	(wikitext, so it can be translated), else the value itself — as its pill shows it
 	(`pkm-pill`). Picking it still writes the value.

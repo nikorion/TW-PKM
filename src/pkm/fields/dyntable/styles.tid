@@ -25,6 +25,18 @@ td.nk-pkm-stale {
 	box-shadow: inset 0 0 0 2px var(--tpc-nk-danger-line, <<colour alert-highlight>>);
 }
 
+/* the reason, under the value of the cell touched: without a pointer that hovers, its tooltip never shows */
+@media (hover: none) {
+	td.nk-pkm-stale:is(:focus, :focus-within)::after {
+		content: attr(title);
+		display: block;
+		width: 14em;
+		padding-top: 0.3em;
+		text-align: start;
+		white-space: normal;
+	}
+}
+
 /*
 	A single-value input in edit mode: the table squeezes its columns down to their content's
 	narrowest width, which a percentage max-width or an input's own width do not hold. The

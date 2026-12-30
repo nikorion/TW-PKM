@@ -144,3 +144,27 @@ type: text/vnd.tiddlywiki
 	border-radius: var(--nk-radius-button, 0);
 	padding: 0 4px;
 }
+
+/*
+	The reason of a red frame, on a line of its own under the control. Its text never widens
+	the control: `contain` leaves its length out of the width of the row.
+*/
+.nk-stale {
+	flex-wrap: wrap;
+}
+
+/* The radio buttons stay beside their label, on several lines if need be, not under it */
+.nk-stale > .nk-radio-group {
+	flex: 1 1 0;
+	min-width: 12rem;
+}
+
+.nk-stale-reason {
+	flex: 1 0 100%;
+	contain: inline-size;
+	min-width: 12rem;
+	padding: 2px 0 4px;
+	font-size: 0.875rem;
+	line-height: 1.4;
+	white-space: normal;
+}

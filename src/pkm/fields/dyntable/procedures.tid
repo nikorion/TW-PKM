@@ -46,9 +46,13 @@ type: text/vnd.tiddlywiki
 	same name around the cell: worked out three times per cell, it slowed every refresh of a table. Not in
 	edit mode: a variable that changes makes again all it holds, and the flag comes and goes as the field
 	is typed in or emptied, which would take the cursor away.
+
+	`nk-pkm-tabindex`: a flagged cell takes the focus, for a touch screen has no tooltip: touched, it
+	writes the reason under its value (dyntable/styles).
 -->
 \function nk-pkm-flag() [function[nk-flag-hint],<currentColumn>,<currentRecord>]
 \function nk-pkm-stale-class() [<nk-pkm-flag>!is[blank]then[nk-pkm-stale]]
+\function nk-pkm-tabindex() [<nk-pkm-flag>!is[blank]then[0]]
 \function nk-pkm-fresh() [<nk-pkm-flag>is[blank]then[fresh]]
 
 <!-- vocab / vocab-list: icon + label of each stored value, the tooltip above; `join` between two values. -->

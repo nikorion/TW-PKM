@@ -76,7 +76,7 @@ tags: $:/tags/Global
 <%if [<kind>match[list]] %>
 <$transclude $variable="nk-list-input" field=<<field>> stale=<<stale>> staleHint=<<staleHint>> sizerText={{{ [function[nk-list-longest-placeholder]] }}}/>
 <%elseif [<kind>match[vocab]] [<kind>match[vocab-list]] [<kind>match[value]] [<kind>match[date]] %>
-<span class={{{ [[tc-type-selector]] [[nk-edit-field]] [<kind>match[vocab-list]then[nk-checkbox-field]] [<kind>match[value]then[nk-edit-field-single]] [<stale>match[yes]then[nk-stale]] +[join[ ]] }}} title=<<staleHint>>>
+<span class={{{ [[tc-type-selector]] [[nk-edit-field]] [<kind>match[vocab-list]then[nk-checkbox-field]] [<kind>match[value]then[nk-edit-field-single]] [<stale>match[yes]then[nk-stale]] +[join[ ]] }}}>
 <<nk-field-label field=<<field>> stale=<<stale>> >>
 <%if [<kind>match[vocab]] :filter[[$:/config/nikorion/pkm/control/]addsuffix<field>get[text]match[radio]] %>
 <<nk-vocab-radios field=<<field>> stale=<<stale>> >>
@@ -90,14 +90,14 @@ tags: $:/tags/Global
 <$transclude $variable="nk-date-input" field=<<field>> class="tc-edit-texteditor nk-edit-date" tabindex={{$:/config/EditTabIndex}}/>
 <%endif%>
 <<nk-delete-field-button field=<<field>> >>
+<<nk-stale-reason>>
 </span>
 <%endif%>
 \end
 
 <!--
 	The label of a labelled control, with the field's description (from the schema)
-	as its tooltip. Not in a red frame: the frame's own tooltip must show there, and an
-	inner `title`, even an empty one, would hide it.
+	as its tooltip. Not in a red frame, which says why it is there.
 -->
 \procedure nk-field-label(field,stale)
 \whitespace trim

@@ -7,10 +7,10 @@ type: text/vnd.tiddlywiki
 
 <%if [<tempTableEdit>is[missing]] :or[<tempTableEdit>getindex[mode]!match[edit]] %>
 <$let nk-pkm-flag=<<nk-pkm-flag>>>
-<td class={{{ [[nk-pkm-nowrap]] [function[nk-pkm-stale-class]] +[join[ ]] }}} title=<<nk-pkm-flag>>><<show-cell>></td>
+<td class={{{ [[nk-pkm-nowrap]] [function[nk-pkm-stale-class]] +[join[ ]] }}} title=<<nk-pkm-flag>> tabindex=<<nk-pkm-tabindex>>><<show-cell>></td>
 </$let>
 <%else%>
-<td class={{{ [[nk-pkm-nowrap]] [function[nk-pkm-stale-class]] +[join[ ]] }}} title=<<nk-pkm-flag>>>
+<td class={{{ [[nk-pkm-nowrap]] [function[nk-pkm-stale-class]] +[join[ ]] }}} title=<<nk-pkm-flag>> tabindex=<<nk-pkm-tabindex>>>
 <%if [<tempTableSort>getindex[sortIndex]match<currentColumn>] %><!-- the column the table is sorted on stays locked -->
 	<<show-cell-locked>>
 <%else%>

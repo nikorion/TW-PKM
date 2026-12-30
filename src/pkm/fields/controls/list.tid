@@ -4,7 +4,7 @@ tags: $:/tags/Global
 <!--
 	`list` kind: a list of free values of `currentTiddler`'s field, edited like tags —
 	pills plus an input completing on the values already used in that field elsewhere in
-	the wiki. `stale` frames it in red with `staleHint` as its tooltip (it has no wrapper
+	the wiki. `stale` frames it in red with `staleHint` written under it (it has no wrapper
 	to carry the frame: no label, the placeholder says what it is for). The state
 	tiddlers are qualified, as for a single value.
 
@@ -74,7 +74,7 @@ tags: $:/tags/Global
 	only so much width to give. `role`/`aria-label` keep the control named for a
 	screen reader.
 -->
-<span class={{{ [[nk-list-field]] [<stale>match[yes]then[nk-stale]] +[join[ ]] }}} title=<<staleHint>> role="group" aria-label=<<ariaLabel>>>
+<span class={{{ [[nk-list-field]] [<stale>match[yes]then[nk-stale]] +[join[ ]] }}} role="group" aria-label=<<ariaLabel>>>
 <div class="tc-edit-tags nk-list-box">
 <$list filter="[<currentTiddler>get<field>enlist-input[]sort[]]" variable="value" storyview="pop">
 <$transclude $variable="pkm-pill" field=<<field>> value=<<value>> tooltip={{{ [<stale>match[yes]then[no]else[yes]] }}}>
@@ -130,6 +130,7 @@ tags: $:/tags/Global
 </div>
 </div>
 </div>
+<<nk-stale-reason>>
 </span>
 </$qualify>
 </$qualify>

@@ -71,7 +71,7 @@ A label gives the field's description as its tooltip. The list fields (Technolog
 
 Each list field's picker is strictly independent of the others and of the wiki's tags: the Technology dropdown offers only the values already used in `technology`, never `equipment`'s or the tags', and so on. Pills are drawn like tag pills, per-value colour included, but fall back to a colour of their own field rather than the palette's tag colour, so pills from different fields stay told apart.
 
-A field only shows where the schema says it applies: ''Status'', for instance, only on tasks, task lists and routines, or on a tiddler with no role. A field that does not apply but still holds a value (say `needs` after the role changed to `task`) is shown all the same, framed in red, and its tooltip names the role and says to clear the field (//The tasks do not use this field — clear it//).
+A field only shows where the schema says it applies: ''Status'', for instance, only on tasks, task lists and routines, or on a tiddler with no role. A field that does not apply but still holds a value (say `needs` after the role changed to `task`) is shown all the same, framed in red, and the line under it names the role and says to clear the field (//The tasks do not use this field — clear it//).
 
 Each control carries the same clear button the core puts on Type, always visible. An empty Role shows a greyed hint in place of a value. Maturity, Lifecycle and Status are radio buttons, each with a //blank value// (Stub, Active, None) that stands for the empty field: it is the one checked while the field is empty, and choosing it clears the field. Priority is radio buttons too, with none checked until a priority is chosen. Due and Last checked are the browser's own date picker.
 
