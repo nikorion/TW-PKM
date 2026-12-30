@@ -6,7 +6,7 @@
   "source": "https://github.com/nikorion/TW-PKM",
   "dependents": "$:/plugins/nikorion/dyntable",
   "list": "readme reference license history",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "stability": "STABILITY_1_EXPERIMENTAL",
   "core-version": ">=5.3.0",
   "type": "application/json",
