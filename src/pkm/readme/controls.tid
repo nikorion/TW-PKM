@@ -8,8 +8,8 @@ type: text/vnd.tiddlywiki
 <table>
 <thead>
 <tr>
-<th><<pkm-lingo Readme/Column/Field>></th>
-<th><<pkm-lingo Readme/Column/Control>></th>
+<th align="left"><<pkm-lingo Readme/Column/Field>></th>
+<th align="left"><<pkm-lingo Readme/Column/Control>></th>
 </tr>
 </thead>
 <tbody>

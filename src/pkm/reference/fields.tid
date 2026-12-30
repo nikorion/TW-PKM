@@ -8,12 +8,12 @@ type: text/vnd.tiddlywiki
 <table class="pkm-reference">
 <thead>
 <tr>
-<th><<pkm-lingo Reference/Column/Field>></th>
-<th><<pkm-lingo Reference/Column/Slug>></th>
-<th><<pkm-lingo Reference/Column/Kind>></th>
-<th><<pkm-lingo Reference/Column/Default>></th>
-<th><<pkm-lingo Reference/Column/Applies>></th>
-<th><<pkm-lingo Reference/Column/Meaning>></th>
+<th align="left"><<pkm-lingo Reference/Column/Field>></th>
+<th align="left"><<pkm-lingo Reference/Column/Slug>></th>
+<th align="left"><<pkm-lingo Reference/Column/Kind>></th>
+<th align="left"><<pkm-lingo Reference/Column/Default>></th>
+<th align="left"><<pkm-lingo Reference/Column/Applies>></th>
+<th align="left"><<pkm-lingo Reference/Column/Meaning>></th>
 </tr>
 </thead>
 <tbody>

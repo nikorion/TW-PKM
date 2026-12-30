@@ -11,9 +11,9 @@ type: text/vnd.tiddlywiki
 <table class="pkm-reference">
 <thead>
 <tr>
-<th><<pkm-lingo Reference/Column/Value>></th>
-<th><<pkm-lingo Reference/Column/Stored>></th>
-<th><<pkm-lingo Reference/Column/Meaning>></th>
+<th align="left"><<pkm-lingo Reference/Column/Value>></th>
+<th align="left"><<pkm-lingo Reference/Column/Stored>></th>
+<th align="left"><<pkm-lingo Reference/Column/Meaning>></th>
 </tr>
 </thead>
 <tbody>
