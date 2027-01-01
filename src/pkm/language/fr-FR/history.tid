@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/pkm/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.8.3'' (2027-01-01) -- Dans l’éditeur, la corbeille qui vide un champ est grisée quand le champ est vide.
 * ''0.8.2'' (2026-12-30) -- La raison pour laquelle un champ est encadré en rouge se lit sans souris. Dans l’éditeur, elle est écrite sous le champ ; dans un tableau, touchez la case encadrée pour l’afficher.
 * ''0.8.1'' (2026-12-27) -- Les tableaux se rafraîchissent plus vite : le plugin ne cherche qu’une fois par cellule si un champ est à vider, et seulement là où le champ a une valeur.
 * ''0.8.0'' (2026-12-27) -- Trois nouveaux champs. `sources` liste les œuvres sur lesquelles s’appuie un tiddler, par leur titre ou leur adresse web ; `source-url` est l’adresse web d’une œuvre, sur les tiddlers de rôle `source` ; `reviewed` est la date de la dernière vérification du contenu. Dans les tableaux, seule une //échéance// passée est grisée, et non toute date passée. Dans l’éditeur et dans les tableaux, les contrôles prennent l’apparence de ceux du thème : la saisie et sa flèche dans un seul cadre, les bordures, les menus, les boutons de suppression, le cadre rouge d’un champ à vider. Les pastilles des listes restent lisibles avec les palettes qui suivent le mode clair ou sombre du système. Nouvelle fonction de l’API : `pkm-field-is-deadline`.

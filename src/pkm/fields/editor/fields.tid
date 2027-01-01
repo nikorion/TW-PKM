@@ -112,14 +112,15 @@ tags: $:/tags/Global
 
 <!--
 	The same clear button the core offers on Type — always shown, like the core one,
-	so the row keeps a stable shape whether or not the field holds a value.
+	so the row keeps a stable shape whether or not the field holds a value. Disabled,
+	and greyed, when there is nothing to clear.
 -->
 \procedure nk-delete-field-button(field)
 \whitespace trim
 <$let label={{{ [function[pkm-field-label],<field>lowercase[]] }}}
 	hint={{{ [function[nk-field-text-generic],[Delete/Hint]search-replace[$label$],<label>] }}}
 >
-<$button class="tc-btn-invisible tc-btn-icon nk-delete-field" tooltip=<<hint>> aria-label=<<hint>>>
+<$button class="tc-btn-invisible tc-btn-icon nk-delete-field" tooltip=<<hint>> aria-label=<<hint>> disabled={{{ [<currentTiddler>has<field>then[no]else[yes]] }}}>
 {{$:/core/images/delete-button}}
 <$action-deletefield $field=<<field>>/>
 <<nk-sync-role-icon>>

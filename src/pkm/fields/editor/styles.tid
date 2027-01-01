@@ -149,6 +149,11 @@ type: text/vnd.tiddlywiki
 	flex: 0 0 auto;
 }
 
+/* Nothing to clear. */
+.nk-delete-field:disabled svg {
+	opacity: 0.35;
+}
+
 /* After radios or checkboxes the clear button is set well apart from the last choice (the gap between checkboxes already does it). */
 .nk-edit-field:has(.nk-radio-group) > .nk-delete-field {
 	margin-inline-start: 16px;

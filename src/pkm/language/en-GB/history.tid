@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/pkm/language/en-GB/history
 type: text/vnd.tiddlywiki
 
+* ''0.8.3'' (2027-01-01) -- In the editor, the bin that clears a field is greyed when the field is empty.
 * ''0.8.2'' (2026-12-30) -- The reason why a field is framed in red can be read without a mouse. In the editor, it is written under the field; in a table, touch the framed cell to show it.
 * ''0.8.1'' (2026-12-27) -- Tables refresh faster: whether a field is to be cleared is worked out once per cell, and only where the field holds a value.
 * ''0.8.0'' (2026-12-27) -- Three new fields. `sources` lists the works a tiddler draws on, by title or web address; `source-url` is the web address of a work, on tiddlers whose role is `source`; `reviewed` is the date the content was last checked. In tables, only a past //due// date is greyed, not any past date. In the editor and in tables, the controls now look like the theme's own: the input and its arrow in one frame, the borders, the menus, the delete buttons, the red frame of a field to clear. The pills of the lists stay readable with palettes that follow the light or dark mode of the system. New API function: `pkm-field-is-deadline`.
